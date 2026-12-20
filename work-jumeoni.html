@@ -253,10 +253,19 @@ html.cc,html.cc *{cursor:none}
 .dsc .og{display:flex;flex-wrap:wrap;gap:6px;padding:18px 2.4vw 22px 24px}
 .dsc .og a{padding:8px 12px;border:1px solid #4a504d;border-radius:99px;font:500 12px/1 var(--sans);transition:background .3s,color .3s,border-color .3s}
 .dsc .og a:hover{background:var(--gold);border-color:var(--gold);color:#07100f}
-.lbx{position:fixed;inset:0;z-index:80;background:rgba(8,9,9,.94);overflow:auto;display:none;padding:70px 4vw 60px;cursor:zoom-out}
-.lbx.on{display:block}
-.lbx img{margin:0 auto;max-width:min(100%,1100px);height:auto;border-radius:6px}
-.lbx button{position:fixed;right:2.4vw;top:76px;padding:9px 14px;border:1px solid #4a504d;border-radius:99px;background:#0d0e0d;color:var(--fg)}
+/* 크게 보기: 위 줄(배율·버튼) + 스크롤 영역 */
+.lbx{position:fixed;inset:0;z-index:94;background:rgba(8,9,9,.97);display:none;flex-direction:column}
+.lbx.on{display:flex}
+.lbx .lt{display:flex;align-items:center;justify-content:flex-end;gap:6px;padding:12px 2.4vw;border-bottom:1px solid var(--rule)}
+.lbx .lt span{margin-right:auto;color:var(--dim)}
+.lbx .lt button{min-width:42px;padding:10px 13px;border:1px solid #4a504d;border-radius:99px;background:#0d0e0d;color:var(--fg);transition:background .3s,color .3s,border-color .3s}
+.lbx .lt button:hover,.lbx .lt button:focus-visible{background:var(--gold);border-color:var(--gold);color:#07100f;outline:0}
+.lbx .ls{flex:1;overflow:auto;padding:24px 4vw 60px;cursor:grab;overscroll-behavior:contain;touch-action:pan-x pan-y}
+.lbx .ls.drag{cursor:grabbing}
+.lbx .li{margin:0 auto;width:min(100%,1100px);user-select:none;-webkit-user-select:none}
+.lbx .li img{display:block;width:100%;height:auto;max-width:none}
+.lbx .li img + img{margin-top:-1px}
+html.lk{overflow:hidden}
 @media(max-width:900px){
   .top{display:flex;justify-content:space-between}.top nav,.top .sub,.top .clock,.top br{display:none}.top .mo{display:inline}.top .r{gap:22px}
   .tl{padding-inline:16px;gap:12px}
@@ -273,6 +282,83 @@ html.cc,html.cc *{cursor:none}
   .g-sheet{columns:2}.g-pair{grid-template-columns:1fr}.g-gal{grid-template-columns:repeat(min(var(--n),2),minmax(0,1fr))}.g-cols{gap:6px}.bsub{padding-inline:16px}.dsc .og{padding-inline:16px}.g-ph,.g-ph.tri{grid-template-columns:1fr 1fr}.g-an{gap:48px}
   .end{flex-wrap:wrap;padding-inline:16px}
 }
+/* ── 상세페이지 개선: 상단을 낮춰 결과물이 먼저 보이게 ── */
+.tl{padding-block:11px}
+.ttl{padding:clamp(20px,2.4vw,40px) 2.4vw clamp(16px,1.7vw,28px)}
+.ttl .no{font-size:clamp(56px,6.4vw,112px)}
+.ttl h1{font-size:clamp(28px,3.6vw,64px)}
+.fx div{padding:12px 2.4vw 14px;gap:7px}
+.fx dd{font-size:clamp(15px,1.1vw,17px)}.fx dd.en{font-size:clamp(18px,1.4vw,23px)}
+.fx .rl{grid-column:span var(--rs,1)}
+.tags span.ko{font:500 12px/1 var(--sans);letter-spacing:0;padding-block:5.5px}
+@media(min-width:901px){.fx{grid-template-columns:var(--gc,repeat(var(--fc,4),minmax(0,1fr)))}}
+.ovw .tx{padding:clamp(20px,2vw,32px) 2.4vw clamp(22px,2.3vw,36px)}
+.ovw .tx h3{padding-top:.5em}
+.ovw .tx p{font-size:clamp(16px,1.2vw,19px);line-height:1.75;max-width:50em}
+.ovw .tx .sn{display:inline}.ovw .tx .sn::after{content:" "}
+.ovw .lv{gap:14px;padding:16px 2.4vw 18px 24px}.ovw .lv span{font-size:clamp(17px,1.35vw,22px)}.ovw .lv b{font-size:clamp(30px,2.6vw,44px)}
+.wd b{font-size:clamp(36px,3.9vw,72px);padding:.16em 0 .1em}
+.shots{padding-top:clamp(22px,2.2vw,36px)}
+.bsub{flex-wrap:wrap;row-gap:6px}
+.bsub .bd{font:400 14.5px/1.5 var(--sans);color:#aeb8b6}
+.zoom:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+[id^="s-"]{scroll-margin-top:96px}
+.end .el{display:flex;gap:22px}
+/* 영상 제목 줄 */
+.vh{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+.vh small{color:var(--dim)}
+.vh strong{font:600 clamp(17px,1.3vw,21px)/1.4 var(--sans)}
+.vh span{margin-left:auto;white-space:nowrap}
+.vd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 16px}
+.vd dt{color:var(--dim);margin-bottom:6px}.vd dd{font-size:14px;line-height:1.7;color:#c3ccca}
+/* 첫 화면 나란히 보기 */
+.g-lu{display:grid;gap:clamp(10px,1.2vw,18px);align-items:start}
+.g-lu .lw{border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px #2e312f;background:#1a1c1b}
+.g-lu img{display:block;width:100%;height:auto}
+.g-lu .lc{display:grid;gap:4px;margin-top:12px}
+.g-lu .lc small{color:var(--dim)}
+.g-lu .lc strong{font:400 clamp(17px,1.5vw,24px)/1.2 var(--serif)}
+.g-lu .lc span{font-size:13.5px;line-height:1.5;color:#aeb8b6}
+/* 추가 설명 영역: 라벨 | 제목, 그 아래 번호 목록이나 비교 표 (정보 칸·개요와 같은 선과 글자) */
+.xs{border-bottom:1px solid var(--rule)}
+.xs .xh{display:grid;grid-template-columns:9em 1fr;gap:16px;padding:clamp(22px,2.4vw,38px) 2.4vw clamp(18px,1.9vw,30px)}
+.xs .xh h3{color:var(--gold);padding-top:.55em}
+.xs .xh h4{font:800 clamp(19px,1.8vw,29px)/1.4 var(--kser);letter-spacing:-.02em;max-width:32em}
+.xs .xh p{margin-top:10px;font-size:14.5px;line-height:1.8;color:#aeb8b6;max-width:46em}
+.xl{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));border-top:1px solid var(--rule);list-style:none}
+.xl li{display:grid;gap:9px;align-content:start;padding:16px 2.4vw 24px 24px;border-right:1px solid var(--rule)}
+.xl li:first-child{padding-left:2.4vw}.xl li:last-child{border-right:0}
+.xl b{font:400 clamp(28px,2.7vw,44px)/1 var(--big);color:var(--gold)}
+.xl strong{font:700 16px/1.45 var(--sans)}
+.xl strong.en{font:400 clamp(19px,1.6vw,26px)/1.2 var(--serif)}
+.xl.terms strong{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gold);padding-top:4px}
+.xl p{font-size:14px;line-height:1.75;color:#c3ccca}
+.xl a{justify-self:start;margin-top:4px;padding-bottom:5px;font:500 12.5px/1 var(--sans);letter-spacing:0;text-transform:none;color:var(--gold);border-bottom:1px solid rgba(127,202,197,.4)}
+.xl a:hover{border-bottom-color:var(--gold)}
+.xt{border-top:1px solid var(--rule)}
+.xt>div{display:grid;grid-template-columns:9em minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 2.4vw;border-bottom:1px solid var(--rule)}
+.xt>div:last-child{border-bottom:0}
+.xt>div>:first-child{color:var(--dim)}
+.xt>div>:nth-child(2){color:#aeb8b6}
+.xt .th>:nth-child(n+2){color:var(--gold)}
+.xt span{font-size:15px;line-height:1.6}.xt>div:not(.th)>.lab{font:500 13.5px/1.7 var(--sans);letter-spacing:0;text-transform:none}
+.xs .xa{display:flex;align-items:center;gap:18px;padding:18px 2.4vw;border-top:1px solid var(--rule);transition:background .35s,color .35s}
+.xs .xa span{color:var(--dim);width:9em;transition:color .35s}
+.xs .xa strong{font:400 clamp(18px,1.6vw,26px)/1.3 var(--sans);flex:1}
+.xs .xa b{font:400 clamp(28px,2.6vw,44px)/1 var(--mono);color:var(--gold);transition:transform .35s,color .35s}
+.xs .xa:hover{background:var(--gold);color:#07100f}.xs .xa:hover span,.xs .xa:hover b{color:#07100f}.xs .xa:hover b{transform:translate(6px,-6px)}
+@media(max-width:900px){
+  .fx div:nth-last-child(-n+2){border-bottom:1px solid var(--rule)}
+  .fx div.rl{grid-column:1/-1;border-right:0;border-bottom:0}
+  .vh{flex-wrap:wrap}.vd{grid-template-columns:1fr}
+  .xs .xh{grid-template-columns:1fr;gap:10px;padding-inline:16px}.xs .xh h3{padding-top:0}
+  .xl{grid-template-columns:1fr}.xl li{padding:14px 16px 18px!important;border-right:0;border-bottom:1px solid var(--rule)}.xl li:last-child{border-bottom:0}
+  .xl.flow{grid-template-columns:1fr 1fr}.xl.flow li:nth-child(odd){border-right:1px solid var(--rule)}.xl.flow li:nth-last-child(-n+2){border-bottom:0}
+  .xt>div{grid-template-columns:1fr 1fr;gap:6px 14px;padding-inline:16px}.xt>div>:first-child{grid-column:1/-1}.xt .th>:first-child{display:none}
+  .xs .xa{padding-inline:16px}.xs .xa span{display:none}
+  .lbx .lt{padding-inline:12px;gap:4px}.lbx .lt button{padding:10px 11px}.lbx .ls{padding:14px 12px 40px}
+  .end .el{gap:16px}
+}
 </style>
 </head>
 <body>
@@ -285,7 +371,7 @@ html.cc,html.cc *{cursor:none}
 <main id="app"></main>
 <i class="c2" id="c2"></i>
 <script>
-const W = {"slug":"jumeoni","no":"14","total":19,"type":"Promotion Page","name":"주머니\n프로모션","overview":"이셀러스의 쇼핑몰 통합관리 솔루션 주머니 이용 고객을 위한 연장 프로모션과 명절 이벤트 페이지입니다. 할인 혜택은 숫자를 크게 키워 먼저 읽히게 하고, 참여형 이벤트는 일러스트로 분위기를 살렸습니다.","client":"이셀러스 주머니","role":["Promotion Design"],"year":"2020 – 2024","bands":[{"cls":"viewer","label":"","note":"","items":[{"t":"img","src":"assets/img/full/166936e81f.jpg","w":900,"h":6464,"cap":"연장 프로모션 (2024)","ds":"블랙 바탕에 오렌지 타이포로 \"지금이 연장 타이밍\"이라는 메시지를 강하게 전하고, 결제 기간별 할인율 표와 추첨 경품을 차례로 안내했습니다.","lay":"page","pieces":["assets/img/seg/166936e81f-1.5-0.jpg","assets/img/seg/166936e81f-1.5-1.jpg"]},{"t":"img","src":"assets/img/full/1540e19095.jpg","w":900,"h":3895,"cap":"추석 낱말퀴즈 이벤트 (2020)","ds":"밤하늘과 보름달 일러스트로 명절 분위기를 만들고, 가로세로 낱말퀴즈 → 참여 방법 → 경품 안내 순으로 참여형 이벤트를 구성했습니다.","lay":"page","pieces":["assets/img/seg/1540e19095-1.5-0.jpg","assets/img/seg/1540e19095-1.5-1.jpg"]}],"links":[],"origs":[],"tabs":true,"nt":{"bg":{"t":"사용자 행동 목적에 따른 디자인 접근","p":["서비스 연장 프로모션과 추석 참여형 이벤트는 각각 결제 유도와 이벤트 참여라는 서로 다른 목적을 가진 페이지입니다. 각 프로모션의 목표에 따라 사용자에게 가장 먼저 전달해야 하는 메시지를 정의하고, 이를 중심으로 디자인 방향을 설정했습니다."]},"st":{"t":"핵심 메시지를 강조하는 시각적 위계 설계","p":["서비스 연장 프로모션은 할인율을 시각적으로 강조하여 경제적 혜택을 즉각적으로 인지할 수 있도록 구성했습니다. 추석 이벤트는 명절의 분위기를 담은 일러스트와 퀴즈 콘텐츠를 중심으로 친근한 분위기를 조성하고, 자연스럽게 이벤트 참여로 이어질 수 있도록 디자인했습니다."]},"dia":{"k":"duo","cards":[{"h":"서비스 연장 프로모션","e":"Conversion-oriented Design","big":"SALE %","sub":"할인 혜택 강조","list":["숫자 중심의 타이포그래피","경제적 혜택 강조","서비스 연장 및 결제 유도"]},{"h":"추석 참여형 이벤트","e":"Engagement-oriented Design","big":"EVENT","sub":"일러스트 · 퀴즈 중심","list":["시즌 테마 일러스트","친근한 시각적 표현","이벤트 참여 유도"]}]}}}],"prev":{"slug":"hiselling","name":"하이셀링 프로모션"},"next":{"slug":"etude-global","name":"ETUDE Global 프로모션 페이지"},"photo":null};
+const W = {"slug":"jumeoni","no":"14","total":19,"type":"Promotion Page","name":"주머니\n프로모션","overview":"이셀러스의 쇼핑몰 통합관리 솔루션 주머니 이용 고객을 위한 연장 프로모션과 명절 이벤트 페이지입니다. 할인 혜택은 숫자를 크게 키워 먼저 읽히게 하고, 참여형 이벤트는 일러스트로 분위기를 살렸습니다.","client":"이셀러스 주머니","role":["Promotion Design","Key Visual"],"year":"2020 – 2024","bands":[{"cls":"viewer","label":"","note":"","items":[{"t":"img","src":"assets/img/full/166936e81f.jpg","w":900,"h":6464,"cap":"연장 프로모션 (2024)","ds":"블랙 바탕에 오렌지 타이포로 \"지금이 연장 타이밍\"이라는 메시지를 강하게 전하고, 결제 기간별 할인율 표와 추첨 경품을 차례로 안내했습니다.","lay":"page","pieces":["assets/img/seg/166936e81f-1.5-0.jpg","assets/img/seg/166936e81f-1.5-1.jpg"],"pd":[[900,1350],[900,1350]]},{"t":"img","src":"assets/img/full/1540e19095.jpg","w":900,"h":3895,"cap":"추석 낱말퀴즈 이벤트 (2020)","ds":"밤하늘과 보름달 일러스트로 명절 분위기를 만들고, 가로세로 낱말퀴즈 → 참여 방법 → 경품 안내 순으로 참여형 이벤트를 구성했습니다.","lay":"page","pieces":["assets/img/seg/1540e19095-1.5-0.jpg","assets/img/seg/1540e19095-1.5-1.jpg"],"pd":[[900,1350],[900,1350]]}],"links":[],"origs":[],"tabs":true,"nt":{"bg":{"t":"결제 유도와 이벤트 참여","p":["서비스 연장 프로모션은 결제를, 추석 이벤트는 참여를 목표로 하는 페이지입니다. 목표에 따라 먼저 보여 줄 메시지를 다르게 정했습니다."]},"st":{"t":"할인율 숫자와 명절 일러스트","p":["연장 프로모션은 블랙 바탕에 오렌지 타이포그래피로 할인율을 크게 보여 주고, 결제 기간별 할인율 표를 이어 배치했습니다. 추석 이벤트는 보름달 일러스트와 낱말퀴즈를 중심에 두고 참여 방법과 경품 안내로 이어지게 했습니다."]},"dia":{"k":"duo","cards":[{"h":"서비스 연장 프로모션","e":"Conversion-oriented Design","big":"SALE %","sub":"할인 혜택 강조","list":["숫자 중심의 타이포그래피","경제적 혜택 강조","서비스 연장 및 결제 유도"]},{"h":"추석 참여형 이벤트","e":"Engagement-oriented Design","big":"EVENT","sub":"일러스트 · 퀴즈 중심","list":["시즌 테마 일러스트","친근한 시각적 표현","이벤트 참여 유도"]}]}},"count":"2 pages"}],"prev":{"slug":"hiselling","name":"하이셀링 프로모션"},"next":{"slug":"etude-global","name":"ETUDE Global 프로모션 페이지"},"photo":null,"count":"2 pages"};
 const $ = (s, r = document) => r.querySelector(s), A0 = p => p, A = p => /^img\//.test(p) ? p : A0(p);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const isEn = s => !/[가-힣]/.test(s);
@@ -293,28 +379,34 @@ const pad = n => String(n).padStart(2, '0');
 const ph = W.photo;
 // 표지 기기 사진: 초록 화면 자리에 실제 화면을 넣음
 const sceneFig = ph ? `<figure class="rv"><div class="scene" style="background-image:url(${ph.img})">${ph.rects.map((r, i) => { const s = ph.screens[i] || ph.screens[0];
-  return `<div class="ps" style="border-radius:${ph.r || .2}cqw;left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%">${s.video ? `<video src="${A(s.video)}" muted loop playsinline autoplay style="width:100%;height:100%;object-fit:contain;background:#000"></video>` : `<div class="sc${ph.fit ? ' fit' : ''}"${ph.fit ? '' : ' data-auto'}>${s.imgs.map(p => `<img src="${A(p)}" alt="">`).join('')}</div>`}</div>`; }).join('')}</div><figcaption class="lab"><span>01 — Mockup</span><span>${esc(W.type)}</span></figcaption></figure>` : '';
+  return `<div class="ps" style="border-radius:${ph.r || .2}cqw;left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%">${s.video ? `<video src="${A(s.video)}" muted loop playsinline autoplay style="width:100%;height:100%;object-fit:contain;background:#000"></video>` : `<div class="sc${ph.fit ? ' fit' : ''}"${ph.fit ? '' : ' data-auto'}>${s.imgs.map(p => `<img src="${A(p)}" alt="">`).join('')}</div>`}</div>`; }).join('')}</div><figcaption class="lab"><span>01 — Mockup</span><span></span></figcaption></figure>` : '';
 let n = sceneFig ? 1 : 0;
-const live = W.bands.flatMap(b => b.links)[0];
+const live0 = W.bands.flatMap(b => b.links)[0], live = W.liveUrl ? { href: W.liveUrl, t: (live0 || {}).t || '실제 서비스 열기' } : live0, liveHref = live ? (/^https?:/.test(live.href) ? live.href : A(live.href)) : '';
+const sid = it => 's-' + ((it.src || '').match(/([\w-]+)\.\w+$/) || [])[1];
 const lines = s => s.split('\n').map(l => `<span class="ln"><span>${esc(l)}</span></span>`).join('');
 const nextNo = pad(+W.no % W.total + 1);
 const wlink = s => 'work-' + s + '.html';
-const WORDS = { page: ['FULL', 'PAGE'], pair: ['BEFORE', 'AFTER'], phones: ['APP', 'SCREENS'], cols: ['DETAIL', 'PAGE'], sheet: ['DETAIL', 'PAGE'], gal: ['SNS', 'CONTENTS'], vid: ['MOTION', 'VIDEO'], embed: ['LIVE', 'DEMO'] };
+const WORDS = { aw: ['UI', 'SCREENS'], lineup: ['DETAIL', 'PAGE'], page: ['FULL', 'PAGE'], pair: ['BEFORE', 'AFTER'], phones: ['APP', 'SCREENS'], cols: ['DETAIL', 'PAGE'], sheet: ['DETAIL', 'PAGE'], gal: ['SNS', 'CONTENTS'], vid: ['MOTION', 'VIDEO'], embed: ['LIVE', 'DEMO'] };
 const brk = s => esc(s).split(/(?<=[가-힣][.?!])\s+(?=\S)/).map(x => '<span class="sn">' + x + '</span>').join(''); // 문장마다 줄바꿈
 const gh = it => it.hd || it.ds ? `<div class="gh">${it.hd ? `<h4>${esc(it.hd)}</h4>` : ''}${it.ds ? `<p>${brk(it.ds)}</p>` : ''}</div>` : '';
 const cap = (label, right) => `<figcaption class="lab"><span>${pad(++n)}${label ? ' — ' + esc(label) : ''}</span><span>${right || ''}</span></figcaption>`;
-const zimg = it => `<img class="zoom" src="${A(it.src)}" data-full="${A(it.full || it.src)}" alt="${esc(it.cap || '')}" loading="lazy"${it.w ? ` width="${it.w}" height="${it.h}"` : ''}>`;
-const media = it => it.t === 'video' ? `<video src="${A(it.src)}" muted loop playsinline autoplay></video>` : zimg(it);
-const pageFrame = it => `<div class="frame${it.w && it.w < 1200 ? ' nar' : ''}"${it.w && it.w < 1200 ? ` style="max-width:${Math.max(380, Math.round(it.w * .72))}px"` : ''}><div class="bb"><i></i><i></i><i></i><span></span></div>${(it.pieces || [it.src]).map(p => `<img src="${A(p)}" alt="${esc(it.cap || '')}" loading="lazy">`).join('')}</div>`;
+const zimg = it => `<img class="zoom" tabindex="0" role="button" title="크게 보기" src="${A(it.src)}" data-full="${A(it.full || it.src)}" alt="${esc(it.cap || '')}" loading="lazy"${it.w ? ` width="${it.w}" height="${it.h}"` : ''}>`;
+const media = it => it.t === 'video' ? `<video src="${A(it.src)}" muted loop playsinline autoplay${it.vw ? ` width="${it.vw}" height="${it.vh}"` : ''}></video>` : zimg(it);
+// 긴 페이지: 조각을 이어 붙여 세로로 보여 주고, 누르면 조각 전체를 크게 보기로 연다 (조각 크기를 적어 자리를 미리 잡음)
+const pageFrame = it => { const ps = it.pieces || [it.src], full = (it.pieces || [it.full || it.src]).map(A).join('|');
+  return `<div class="frame${it.w && it.w < 1200 ? ' nar' : ''}"${it.w && it.w < 1200 ? ` style="max-width:${Math.max(380, Math.round(it.w * .72))}px"` : ''}><div class="bb"><i></i><i></i><i></i><span></span></div>${ps.map((p, k) => { const d = it.pieces ? (it.pd || [])[k] : it.w ? [it.w, it.h] : null;
+    return `<img class="zoom"${k ? '' : ' tabindex="0" role="button"'} title="크게 보기" src="${A(p)}" data-full="${full}" alt="${esc(it.cap || it.hd || '')}" loading="lazy"${d ? ` width="${d[0]}" height="${d[1]}"` : ''}>`; }).join('')}</div>`; };
+let vn = 0; const mmss = s => Math.floor(s / 60) + ':' + pad(s % 60);
 const dim = it => it.w ? `${it.w} × ${it.h} px` : '';
 // 같은 종류가 이어지면 한 묶음으로
-const groups = items => { const g = []; for (const it of items) { const l = g[g.length - 1]; const solo = it.lay === 'page' || it.lay === 'vid' || it.lay === 'embed' || it.lay === 'aw';
+const groups = items => { const g = []; for (const it of items) { const l = g[g.length - 1]; const solo = it.lay === 'page' || it.lay === 'vid' || it.lay === 'embed' || it.lay === 'aw' || it.lay === 'lineup';
   if (l && !solo && l.lay === it.lay && (it.lay !== 'gal' || l.items[0].cols === it.cols) && (it.lay === 'pair' || !(it.hd || it.ds))) l.items.push(it); else g.push({ lay: it.lay, items: [it] }); } return g; };
 const render = (g, b) => { const a = g.items, f = a[0];
   if (g.lay === 'page') return `<figure class="rv">${gh(f)}${pageFrame(f)}${cap(f.cap, dim(f))}</figure>`;
+  if (g.lay === 'lineup') return `<figure class="rv"><div class="g-lu" style="grid-template-columns:${(f.fr || f.items.map(() => 1)).map(x => `minmax(0,${x}fr)`).join(' ')}">${f.items.map((s, k) => `<div><div class="lw"${s.win ? ` style="aspect-ratio:1/${s.win}"` : ''}><img class="zoom" tabindex="0" role="button" title="크게 보기" src="${A(s.src)}" data-full="${(s.full || s.src).split('|').map(A).join('|')}" alt="${esc(s.n)}" loading="lazy"${s.w ? ` width="${s.w}" height="${s.h}"` : ''}></div><div class="lc"><small class="lab">${pad(k + 1)}</small><strong>${esc(s.n)}</strong><span>${esc(s.s)}</span></div></div>`).join('')}</div>${cap(f.lab, f.unit)}</figure>`;
   if (g.lay === 'aw') { const wn = p => { const x0 = p[0] / 100, y0 = p[1] / 100, dx = (p[2] - p[0]) / 100, dy = (p[3] - p[1]) / 100; return `<i class="wn" style="left:${p[0]}%;top:${p[1]}%;width:${dx * 100}%;height:${dy * 100}%;background-image:url('${A(f.src)}');background-size:${100 / dx}% auto;background-position:${x0 / (1 - dx) * 100}% ${y0 / (1 - dy) * 100}%"></i><i class="ln" style="--x:${p[4]}%;--y:${p[3]}%"></i>`; };
-    return `<figure class="rv">${gh(f)}<div class="aw"><div class="im">${zimg(f)}<i class="dm"></i>${f.pts.map(wn).join('')}</div><div class="nts">${f.pts.map(p => `<p class="nt ${p[5]}" style="--x:${p[4]}%;--w:${p[6]}%"><b>${esc(p[7])}</b>${esc(p[8])}</p>`).join('')}</div></div>${cap(f.cap, 'Structure')}</figure>`; }
-  if (g.lay === 'vid') return `<figure class="rv">${gh(f)}<div class="frame"><div class="bb"><i></i><i></i><i></i><span></span></div><video src="${A(f.src)}"${f.poster ? ` poster="${A(f.poster)}"` : ''} controls preload="none" playsinline></video></div>${cap(f.cap, 'Video')}</figure>`;
+    return `<figure class="rv" id="${sid(f)}">${gh(f)}<div class="aw"><div class="im">${zimg(f)}<i class="dm"></i>${f.pts.map(wn).join('')}</div><div class="nts">${f.pts.map(p => `<p class="nt ${p[5]}" style="--x:${p[4]}%;--w:${p[6]}%"><b>${esc(p[7])}</b>${esc(p[8])}</p>`).join('')}</div></div>${cap(f.cap, 'Structure')}</figure>`; }
+  if (g.lay === 'vid') return `<figure class="rv">${gh(f)}<div class="vh"><small class="lab">${pad(++vn)}</small><strong>${esc(f.title || f.cap || '')}</strong><span class="lab dim">${[f.date, f.dur ? mmss(f.dur) : ''].filter(Boolean).join(' · ')}</span></div>${f.msg || f.scope || f.motion ? `<dl class="vd">${[['Message', f.msg], ['Scope', f.scope], ['Motion', f.motion]].filter(x => x[1]).map(([k, v]) => `<div><dt class="lab">${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}<div class="frame"><div class="bb"><i></i><i></i><i></i><span></span></div><video src="${A(f.src)}"${f.poster ? ` poster="${A(f.poster)}"` : ''}${f.vw ? ` width="${f.vw}" height="${f.vh}"` : ''} controls preload="none" playsinline aria-label="${esc(f.title || f.cap || '')}"></video></div>${cap(f.title || f.cap, 'Video')}</figure>`;
   if (g.lay === 'embed') return `<figure class="rv"><div class="embed" style="max-width:${f.iw}px"><iframe src="${f.src}" title="${esc(f.title || '')}" loading="lazy" style="height:${f.ih}px"></iframe></div>${cap(f.title, 'Live')}</figure>`;
   if (g.lay === 'pair') return `<figure class="rv"><div class="g-pair">${a.map(it => `<div>${gh(it)}${pageFrame(it)}</div>`).join('')}</div>${cap(a.map(it => it.hd).filter(Boolean).join(' / '), a.length + ' pages')}</figure>`;
   if (g.lay === 'cols') { const cols = [...new Set(a.map(it => it.col))]; return `<figure class="rv">${gh(f)}<div class="g-cols" style="--n:${cols.length}">${cols.map(c => `<div class="c">${a.filter(it => it.col === c).map(media).join('')}</div>`).join('')}</div>${cap(b.label || 'Detail page', cols.length + ' page' + (cols.length > 1 ? 's' : ''))}</figure>`; }
@@ -322,7 +414,7 @@ const render = (g, b) => { const a = g.items, f = a[0];
   if (g.lay === 'gal') return `<figure class="rv">${gh(f)}<div class="g-gal" style="--n:${f.cols}">${a.map(media).join('')}</div>${cap(b.label, a.length + ' images')}</figure>`;
   if (a.some(it => it.pts)) return `<figure class="rv">${gh(f)}<div class="g-an">${a.map((it, k) => { const P = it.pts || [], ym = p => p[6] ?? (p[1] + p[3]) / 2;
     const wn = p => { const x0 = p[0] / 100, y0 = p[1] / 100, dx = (p[2] - p[0]) / 100, dy = (p[3] - p[1]) / 100; return `<i class="wn" style="left:${p[0]}%;top:${p[1]}%;width:${dx * 100}%;height:${dy * 100}%;background-image:url('${A(it.src)}');background-size:${100 / dx}% auto;background-position:${x0 / (1 - dx) * 100}% ${y0 / (1 - dy) * 100}%"></i><i class="ln ${p[4]}" style="--x:${p[4] === 'r' ? p[2] : p[0]}%;--y:${ym(p)}%"></i>`; };
-    return `<div class="an"><div class="hd"><small class="lab">${pad(k + 1)}</small><strong>${esc(it.cap)}</strong></div><div class="bd"><div class="im">${zimg(it)}<i class="dm"></i>${P.map(wn).join('')}</div><div class="nts">${P.map(p => `<p class="nt ${p[4]}" style="--y:${ym(p)}%">${esc(p[5])}</p>`).join('')}</div></div></div>`; }).join('')}</div>${cap('Screens', a.length + ' screens')}</figure>`;
+    return `<div class="an" id="${sid(it)}"><div class="hd"><small class="lab">${pad(k + 1)}</small><strong>${esc(it.cap)}</strong></div><div class="bd"><div class="im">${zimg(it)}<i class="dm"></i>${P.map(wn).join('')}</div><div class="nts">${P.map(p => `<p class="nt ${p[4]}" style="--y:${ym(p)}%">${esc(p[5])}</p>`).join('')}</div></div></div>`; }).join('')}</div>${cap('Screens', a.length + ' screens')}</figure>`;
   return `<figure class="rv">${gh(f)}<div class="g-ph${a.length === 1 ? ' one' : a.length === 6 ? ' tri' : ''}">${a.map(it => `<div>${zimg(it)}${it.cap ? `<small class="lab">${esc(it.cap)}</small>` : ''}</div>`).join('')}</div>${cap(a.length === 1 ? f.cap : 'Screens', a.length > 1 ? a.length + ' screens' : dim(f))}</figure>`; };
 const ntHtml = n => {
   const blk = (lab, x) => x ? `<section><h3 class="lab">${lab}</h3>${x.t ? `<h4>${esc(x.t)}</h4>` : ''}${x.p.map(s => `<p>${brk(s)}</p>`).join('')}</section>` : '';
@@ -338,22 +430,29 @@ const ntHtml = n => {
     if (d.k === 'tri') dh = [d, ...(d.more || [])].map(d => `<div class="dh">${esc(d.h)}</div><div class="vars" style="grid-template-columns:repeat(${d.cards.length},minmax(0,1fr))">${d.cards.map(v => `<div>${v.c ? `<i style="background:${v.c}"></i>` : ''}<b>${esc(v.n)}</b>${v.s ? `<span>${esc(v.s)}</span>` : ''}${v.list ? `<ul>${v.list.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}</div>`).join('')}</div>`).join('');
     dh = `<section><div class="dia">${dh}${d.cap ? `<div class="cap">${esc(d.cap)}</div>` : ''}</div></section>`;
   }
-  return blk('Background', n.bg) + blk('Design Strategy', n.st) + dh;
+  return blk(n.bgLab || 'Background', n.bg) + blk('Design Strategy', n.st) + dh;
 };
-const bandHtml = (b, bi) => { const first = b.items[0] || {}, wd = WORDS[first.lay] || WORDS.page, gs = groups(b.items), pages = b.tabs ? gs.filter(g => g.lay === 'page') : [];
-  const body = pages.length > 1
+// 추가 설명 영역(work-meta.json 의 xs): 번호 목록 · 용어 목록 · 흐름 · 비교 표
+const xsHtml = x => `<section class="xs rv"><div class="xh"><h3 class="lab">${esc(x.lab)}</h3><div>${x.t ? `<h4>${esc(x.t)}</h4>` : ''}${x.note ? `<p>${brk(x.note)}</p>` : ''}</div></div>${x.k === 'table'
+  ? `<div class="xt"><div class="th lab">${x.cols.map(c => `<span>${esc(c)}</span>`).join('')}</div>${x.rows.map(r => `<div>${r.map((c, i) => `<span${i ? '' : ' class="lab"'}>${esc(c)}</span>`).join('')}</div>`).join('')}</div>`
+  : `<ol class="xl${x.k === 'flow' ? ' flow' : x.k === 'terms' ? ' terms' : ''}" style="--n:${x.items.length}">${x.items.map((it, k) => `<li>${x.k === 'terms' ? '' : `<b>${pad(k + 1)}</b>`}<strong class="${isEn(it.n) && x.k !== 'terms' ? 'en' : ''}">${esc(it.n)}</strong>${it.p ? `<p>${esc(it.p)}</p>` : ''}${it.to ? `<a class="lab" href="#s-${it.to}">${esc(it.tl)} ${it.dir || '↓'}</a>` : ''}</li>`).join('')}</ol>`}${x.link && (x.link.href || liveHref) ? `<a class="xa" href="${x.link.live ? liveHref : x.link.href}" target="_blank" rel="noopener"><span class="lab">${esc(x.link.lab || 'Link')}</span><strong>${esc(x.link.t)}</strong><b>↗</b></a>` : ''}</section>`;
+const xsAt = i => (W.xs || []).filter(x => i === W.bands.length ? x.at >= i : x.at === i).map(xsHtml).join('');
+const bandHtml = (b, bi) => { const first = b.items.find(i => i.lay !== 'lineup') || b.items[0] || {}, wd = WORDS[first.lay] || WORDS.page, all = groups(b.items), gs = all.filter(g => g.lay !== 'lineup'), pages = b.tabs ? gs.filter(g => g.lay === 'page') : [];
+  const cnt = b.count || (b.items.length + ' ' + (first.lay === 'gal' ? 'image' : 'screen') + (b.items.length > 1 ? 's' : '')); // 개수 표기: 실제 작업물 수(work-meta.json), 없으면 그림 수
+  const body = all.filter(g => g.lay === 'lineup').map(g => render(g, b)).join('') + (pages.length > 1
     ? `<div data-tabs><div class="tabs">${pages.map((g, i) => `<button type="button" class="${i ? '' : 'on'}">${esc(g.items[0].cap || 'Page ' + (i + 1))}</button>`).join('')}</div>${pages.map((g, i) => `<div class="tabp${i ? '' : ' on'}">${render(g, b)}</div>`).join('')}</div>${gs.filter(g => g.lay !== 'page').map(g => render(g, b)).join('')}`
-    : gs.map(g => render(g, b)).join('');
+    : gs.map(g => render(g, b)).join(''));
+  const sub = no => `<div class="bsub"><b>${no}</b><h3 class="${isEn(b.label || '') ? '' : 'ko'}">${esc(b.label || wd.join(' '))}</h3>${b.desc ? `<span class="bd">${esc(b.desc)}</span>` : ''}<i></i><span class="lab dim">${esc(cnt)}</span></div>`;
   const head = bi === 0
-    ? `<div class="wd"><b>${wd[0]}</b><i></i><span class="lab">${b.items.length + (sceneFig ? 1 : 0)} screen${b.items.length + (sceneFig ? 1 : 0) > 1 ? 's' : ''}</span><i></i><b>${wd[1]}</b></div>`
-    : `<div class="bsub"><b>${pad(bi + 1)}</b><h3 class="${isEn(b.label || '') ? '' : 'ko'}">${esc(b.label || wd.join(' '))}</h3><i></i><span class="lab dim">${b.items.length} screen${b.items.length > 1 ? 's' : ''}</span></div>`;
+    ? `<div class="wd"><b>${wd[0]}</b><i></i><span class="lab">${esc(W.count || cnt)}</span><i></i><b>${wd[1]}</b></div>${b.sub ? sub('01') : ''}`
+    : sub(pad(bi + 1));
   return `${head}
 <div class="dt" data-view>
   <div class="shots">${bi ? '' : sceneFig}${body}</div>
   <aside class="dsc">
     ${b.nt ? ntHtml(b.nt) : b.note || b.label ? `<section><h3 class="lab">${esc(b.label || (bi ? 'Section ' + pad(bi + 1) : 'Background'))}</h3>${b.note ? `<p>${brk(b.note)}</p>` : ''}</section>` : ''}
     ${b.origs.length ? `<section><h3 class="lab">Original size</h3><div class="og">${b.origs.map((o, i) => `<a href="${A(o)}" target="_blank" rel="noopener">원본 ${b.origs.length > 1 ? i + 1 : ''} ↗</a>`).join('')}</div></section>` : ''}
-    <section class="pgs"><h3 class="lab">Scroll</h3><div class="pg"><div class="pct"><span data-pct>0</span><small>%</small></div><span class="lab dim">${b.items.length} item${b.items.length > 1 ? 's' : ''}</span></div><div class="bar"><i data-bar></i></div></section>
+    <section class="pgs"><h3 class="lab">Scroll</h3><div class="pg"><div class="pct"><span data-pct>0</span><small>%</small></div><span class="lab dim">${esc(cnt)}</span></div><div class="bar"><i data-bar></i></div></section>
   </aside>
 </div>`; };
 document.title = W.name.replace(/\n/g, ' ') + ' — KIM JAEIN';
@@ -361,31 +460,55 @@ $('#app').innerHTML = `
 <div class="wk">
 <div class="tl lab"><a class="bk" href="index.html#all-work">← Back</a><span>Project</span><i></i><span class="dim">${W.no} / ${W.total}</span><span class="nv">${W.prev ? `<a href="${wlink(W.prev.slug)}" title="${esc(W.prev.name)}">←</a>` : ''}${W.next ? `<a href="${wlink(W.next.slug)}" title="${esc(W.next.name)}">→</a>` : ''}</span></div>
 <header class="ttl"><div class="no">${W.no}</div><h1>${lines(W.name)}</h1><p class="ty">${esc(W.type)}</p></header>
-<dl class="fx lab" style="--fc:${W.year ? 4 : 3}">
-  <div><dt>Client</dt><dd class="${isEn(W.client) ? 'en' : ''}">${esc(W.client)}</dd></div>
-  <div><dt>Type</dt><dd class="${isEn(W.type) ? 'en' : ''}">${esc(W.type)}</dd></div>
-  ${W.year ? `<div><dt>Year</dt><dd class="en">${esc(W.year)}</dd></div>` : ""}
-  <div><dt>Role</dt><dd class="tags">${W.role.map(r => `<span>${esc(r)}</span>`).join('')}</dd></div>
-</dl>
+${(() => { // 정보 칸: 값이 있는 항목만 (Client · Type · Year · Tools · Period · Team · Status · Role)
+  const F = [['Client', W.client], ['Type', W.type], ['Year', W.year], ['Tools', W.tools], ['Period', W.period], ['Team', W.team], ['Status', W.status]].filter(x => x[1]), hasR = W.role && W.role.length, n = F.length + (hasR ? 1 : 0), fc = Math.min(n, 4), rs = hasR && n > 4 ? fc - F.length % fc : 1;
+  const gc = n <= 4 ? [...F.map(x => x[0] === "Year" ? ".6fr" : "1fr"), ...(hasR ? ["1.6fr"] : [])].map(x => `minmax(0,${x})`).join(" ") : "";
+  return `<dl class="fx lab" style="--fc:${fc}${gc ? ";--gc:" + gc : ""}">${F.map(([k, v]) => `<div><dt>${k}</dt><dd class="${isEn(v) ? 'en' : ''}">${esc(v)}</dd></div>`).join('')}${hasR ? `<div class="rl" style="--rs:${rs}"><dt>Role</dt><dd class="tags">${W.role.map(r => `<span${isEn(r) ? '' : ' class="ko"'}>${esc(r)}</span>`).join('')}</dd></div>` : ''}</dl>`; })()}
 <div class="ovw${live ? '' : ' solo'}">
   <div class="tx rv"><h3 class="lab">Overview</h3><p>${brk(W.overview)}</p></div>
-  ${live ? `<a class="lv" href="${/^https?:/.test(live.href) ? live.href : A(live.href)}" target="_blank" rel="noopener"><small class="lab">Live page</small><span>${esc(live.t)}</span><b>↗</b></a>` : ''}
+  ${live ? `<a class="lv" href="${liveHref}" target="_blank" rel="noopener"><small class="lab">Live page</small><span>${esc(live.t)}</span><b>↗</b></a>` : ''}
 </div>
-${W.bands.map(bandHtml).join('')}
+${W.bands.map((b, i) => xsAt(i) + bandHtml(b, i)).join('')}${xsAt(W.bands.length)}
 ${W.next ? `<a class="next" href="${wlink(W.next.slug)}">
   <span class="th"><span><img src="${A('assets/img/thumb/' + W.next.slug + '.jpg')}" alt="" loading="lazy"></span></span>
   <span class="nb"><span><span class="nl2 lab">Next project</span><h2>${esc(W.next.name)}</h2></span><span class="go">작업 보기 <b>→</b></span></span>
   <span class="nn"><span class="lab dim">${nextNo} / ${W.total}</span><b>${nextNo}</b></span>
 </a>` : ''}
-<div class="end lab dim"><a href="index.html#all-work">← All work</a><a href="index.html#contact">Contact</a><span>© 2026 Kim Jaein</span></div>
+<div class="end lab dim"><a href="index.html#all-work">← All work</a><span class="el"><a href="index.html#work">My work</a><a href="index.html#contact">Contact</a></span><span>© 2026 Kim Jaein</span></div>
 </div>
-<div class="lbx" id="lbx"><button type="button" class="lab">Close ✕</button><img alt=""></div>`;
+<div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="이미지 크게 보기"><div class="lt lab"><span id="lz"></span><button type="button" class="lab" data-z="-" aria-label="축소">−</button><button type="button" class="lab" data-z="+" aria-label="확대">+</button><button type="button" class="lab" data-z="fit">Fit</button><button type="button" class="lab" data-z="1">100%</button><button type="button" class="lab" data-z="x">Close ✕</button></div><div class="ls" id="ls"><div class="li" id="li"></div></div></div>`;
+// Back: 포트폴리오 안에서 넘어왔으면 이전 페이지로(스크롤·필터 그대로), 바로 열었으면 전체 작업 목록으로
+$('.tl .bk').addEventListener('click', e => { let inside = false; try { inside = !!document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1; } catch (_) { } if (inside) { e.preventDefault(); history.back(); } });
+// 영상: 하나를 재생하면 재생 중이던 다른 영상은 멈춤
+document.addEventListener('play', e => { if (e.target.matches && e.target.matches('video[controls]')) document.querySelectorAll('video[controls]').forEach(v => { if (v !== e.target) v.pause(); }); }, true);
 // 탭
 document.querySelectorAll('[data-tabs]').forEach(w => { const bs = [...w.querySelectorAll('.tabs button')], ps = [...w.querySelectorAll('.tabp')];
   bs.forEach((b, i) => b.addEventListener('click', () => { bs.forEach((x, k) => x.classList.toggle('on', k === i)); ps.forEach((x, k) => x.classList.toggle('on', k === i)); ps[i].querySelectorAll('.rv').forEach(e => e.classList.add('in')); w.scrollIntoView({ block: 'start' }); scrollBy(0, -90); prog(); })); });
 // 크게 보기
-const lbx = $('#lbx'); document.addEventListener('click', e => { const z = e.target.closest && e.target.closest('img.zoom'); if (z) { $('img', lbx).src = z.dataset.full; lbx.classList.add('on'); lbx.scrollTop = 0; } else if (lbx.classList.contains('on')) lbx.classList.remove('on'); });
-addEventListener('keydown', e => e.key === 'Escape' && lbx.classList.remove('on'));
+// 화면 맞춤 ↔ 원본 크기(그림을 누름), − / +, 끌어서 이동, 두 손가락 확대, Esc·Close·바깥 누르면 닫힘. 열려 있는 동안 뒤 페이지는 그 자리에 멈춰 있어 닫으면 보던 위치 그대로다.
+const lbx = $('#lbx'), ls = $('#ls'), li = $('#li'), lz = $('#lz'); let nat = 0, lastF = null;
+const avail = () => ls.clientWidth - 2 * parseFloat(getComputedStyle(ls).paddingLeft);
+const fitW = () => Math.min(avail(), nat || 1100, 1400), isFit = () => Math.abs(li.offsetWidth - fitW()) < 2;
+const setZ = (w, cx, cy) => { if (!nat) return; w = Math.round(Math.max(Math.min(avail() * .4, nat), Math.min(w, nat * 3))); const r = li.getBoundingClientRect(), sr = ls.getBoundingClientRect(); if (cx == null) { cx = sr.left + sr.width / 2; cy = sr.top + sr.height / 2; }
+  const fx = (cx - r.left) / r.width, fy = (cy - r.top) / r.height; li.style.width = w + 'px'; const r2 = li.getBoundingClientRect(); ls.scrollLeft += r2.left + fx * r2.width - cx; ls.scrollTop += r2.top + fy * r2.height - cy;
+  lz.textContent = Math.round(w / nat * 100) + '%' + (isFit() ? ' · Fit' : ''); };
+const openL = (srcs, alt) => { lastF = document.activeElement; nat = 0; li.style.width = ''; lz.textContent = ''; li.innerHTML = srcs.map(s => `<img src="${s}" alt="${esc(alt || '')}" draggable="false">`).join('');
+  lbx.classList.add('on'); document.documentElement.classList.add('lk'); ls.scrollTop = ls.scrollLeft = 0;
+  const im = $('img', li), rdy = () => { nat = im.naturalWidth; li.style.width = fitW() + 'px'; lz.textContent = Math.round(fitW() / nat * 100) + '% · Fit'; ls.scrollTop = ls.scrollLeft = 0; }; im.complete && im.naturalWidth ? rdy() : im.addEventListener('load', rdy, { once: true });
+  $('[data-z="x"]', lbx).focus({ preventScroll: true }); };
+const closeL = () => { if (!lbx.classList.contains('on')) return; lbx.classList.remove('on'); document.documentElement.classList.remove('lk'); li.innerHTML = ''; if (lastF && lastF.focus) lastF.focus({ preventScroll: true }); };
+document.addEventListener('click', e => { const z = !lbx.contains(e.target) && e.target.closest && e.target.closest('img.zoom'); if (z) openL(z.dataset.full.split('|'), z.alt); });
+document.addEventListener('keydown', e => { if (lbx.classList.contains('on')) { if (e.ctrlKey || e.metaKey) return; if (e.key === 'Escape') closeL(); else if (e.key === '+' || e.key === '=') setZ(li.offsetWidth * 1.25); else if (e.key === '-') setZ(li.offsetWidth * .8); else if (e.key === '0') setZ(fitW()); else if (e.key === '1') setZ(nat); }
+  else if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('img.zoom')) { e.preventDefault(); openL(e.target.dataset.full.split('|'), e.target.alt); } });
+$('.lt', lbx).addEventListener('click', e => { const k = e.target.dataset && e.target.dataset.z; if (!k) return; k === 'x' ? closeL() : k === 'fit' ? setZ(fitW()) : k === '1' ? setZ(nat) : setZ(li.offsetWidth * (k === '+' ? 1.25 : .8)); });
+{ let dn = null, moved = false, pin = null; const td = e => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+  ls.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; dn = { x: e.clientX, y: e.clientY, l: ls.scrollLeft, t: ls.scrollTop }; moved = false; });
+  addEventListener('pointermove', e => { if (!dn) return; const dx = e.clientX - dn.x, dy = e.clientY - dn.y; if (!moved && Math.abs(dx) + Math.abs(dy) > 4) { moved = true; ls.classList.add('drag'); } if (moved) { ls.scrollLeft = dn.l - dx; ls.scrollTop = dn.t - dy; } });
+  addEventListener('pointerup', () => { dn = null; ls.classList.remove('drag'); });
+  ls.addEventListener('click', e => { if (moved) { moved = false; return; } if (e.target.tagName !== 'IMG') return closeL(); setZ(isFit() ? (nat > fitW() + 2 ? nat : nat * 2) : fitW(), e.clientX, e.clientY); });
+  ls.addEventListener('touchstart', e => { if (e.touches.length === 2) pin = { d: td(e), w: li.offsetWidth }; }, { passive: true });
+  ls.addEventListener('touchmove', e => { if (!pin || e.touches.length !== 2) return; e.preventDefault(); setZ(pin.w * td(e) / pin.d, (e.touches[0].clientX + e.touches[1].clientX) / 2, (e.touches[0].clientY + e.touches[1].clientY) / 2); }, { passive: false });
+  ls.addEventListener('touchend', e => { if (e.touches.length < 2) pin = null; }); }
 
 // 시계
 const clk = () => $('#clock').textContent = '[SEOUL ' + new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit' }) + ']'; clk(); setInterval(clk, 20000);

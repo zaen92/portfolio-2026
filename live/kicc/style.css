@@ -1,0 +1,519 @@
+
+/* ── RESET ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Noto Sans KR',sans-serif;overflow-x:hidden;background:#fff;}
+img{display:block;max-width:100%;}
+
+/* ──────────────────────────────────────────
+   HERO
+   피그마: h:1068px, w:1920px
+   pills top:368px (뱃지+타이틀+날짜 = 66px top)
+   FREE badge: left:1127.79px/1920=58.7%, top:826.07px/1068=77.3%
+────────────────────────────────────────── */
+.hero {
+  position:relative; width:100%;
+  height:1068px;
+  background:#010d25; overflow:hidden;
+  display:flex; flex-direction:column; align-items:center;
+}
+/* 반응형 hero 높이 */
+@media(max-width:1400px){.hero{height:700px;}}
+@media(max-width:900px){.hero{height:685px;}}
+@media(max-width:600px){.hero{height:510px;}}
+
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0;}
+#hero-canvas{position:absolute;inset:0;z-index:1;pointer-events:none;}
+
+/* FREE 뱃지: 피그마 left:1127.79/1920=58.7% top:826.07/1068=77.3% w:94.73 h:29.94 */
+.hero-free{
+  position:absolute; left:58.7%; top:77.3%;
+  width:94.73px; height:29.94px; z-index:4; pointer-events:none;
+  animation:floatY 3s ease-in-out infinite;
+}
+@keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+@media(max-width:900px){.hero-free{display:none;}}
+
+/* hero 내용 컨테이너
+   피그마: 뱃지 top:66px, gap:36px
+   pills: top:368px → hero-inner margin-top:66px */
+.hero-inner{
+  position:relative; z-index:3;
+  text-align:center;
+  display:flex; flex-direction:column; align-items:center;
+  margin-top:66px;
+}
+
+/* 이벤트 뱃지
+   피그마: bg:rgba(0,55,115,0.27), rounded:80px, px:24 py:14
+   w:454px, gap:9px between logo items */
+.ev-badge{
+  display:inline-flex; align-items:center; gap:9px;
+  background:rgba(0,55,115,0.27); border-radius:80px;
+  padding:14px 24px; margin-bottom:36px;
+  backdrop-filter:blur(4px);
+  animation:popIn 0.7s cubic-bezier(.34,1.56,.64,1) 0.2s both;
+}
+@keyframes popIn{from{opacity:0;transform:scale(0.7);}to{opacity:1;transform:scale(1);}}
+/* 피그마: KICC logo w:118 h:23 */
+.ev-kicc{width:118px; height:23px; object-fit:contain;}
+/* 피그마: X icon 24x24 */
+.ev-x{width:24px; height:24px; object-fit:contain;}
+/* 피그마: GabiaCNS logo w:140 h:36 */
+.ev-gabia{width:140px; height:36px; object-fit:contain;}
+/* 피그마: 텍스트 font:Regular 24px tracking:-0.96px color:white */
+.ev-txt{font-size:24px; font-weight:400; color:#fff; letter-spacing:-0.96px; white-space:nowrap;}
+
+/* 히어로 타이틀
+   피그마: "온라인 결제" ExtraBold 72px tracking:-2.88px
+           "이제 매장까지 터진다!" ExtraBold 80px tracking:-2.4px h:94px */
+.h-t1{font-size:72px; font-weight:900; color:#fff; letter-spacing:-2.88px; line-height:1.2; animation:slideUp 0.6s ease 0.4s both;}
+.h-t2{font-size:80px; font-weight:900; color:#fff; letter-spacing:-2.4px; line-height:1.2; margin-bottom:28px; animation:slideUp 0.6s ease 0.55s both; display:flex; align-items:center; justify-content:center;}
+.h-t2 .exclaim{font-style:italic; display:inline-block; transform:skewX(-10deg) scaleY(0.98);}
+@keyframes slideUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:none;}}
+
+/* 피그마: 날짜 Medium 20px tracking:-0.56px color:#adc7fa top:514px */
+.h-date{font-size:20px; font-weight:500; color:#adc7fa; letter-spacing:-0.56px; line-height:normal; margin-bottom:36px; animation:slideUp 0.6s ease 0.7s both;}
+
+/* pills 컨테이너
+   피그마: top:368px, gap:10px, h:120px (pill h:100px)
+   각 pill: w:200 h:100 border:2px #eaefff radius:999px backdrop-blur */
+.pills{display:flex; gap:10px; margin-bottom:20px; animation:slideUp 0.6s ease 0.85s both;}
+.pill{
+  width:200px; height:100px;
+  border:2px solid #eaefff; border-radius:999px;
+  backdrop-filter:blur(3.25px);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  transition:transform 0.25s, box-shadow 0.25s; cursor:default;
+}
+.pill:hover{transform:translateY(-5px) scale(1.04); box-shadow:0 10px 36px rgba(91,174,255,0.3);}
+/* 피그마: label Medium 24px tracking:-0.56px gradient #e0fffc→#5baeff */
+.pill-lbl{
+  font-size:24px; font-weight:500; letter-spacing:-0.56px; line-height:32px;
+  background:linear-gradient(90deg,#e0fffc,#5baeff);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+/* 피그마: value ExtraBold 36px(숫자) / 32px(단위) gradient */
+.pill-val{
+  font-size:36px; font-weight:900; line-height:35px;
+  background:linear-gradient(90deg,#e0fffc,#5baeff);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+.pill-val .unit{font-size:32px; line-height:38px;}
+
+/* ──────────────────────────────────────────
+   공통
+────────────────────────────────────────── */
+.wrap{max-width:760px; margin:0 auto; padding:0 20px;}
+/* 스크롤 reveal */
+.rv{opacity:0;transform:translateY(32px);transition:opacity 0.6s cubic-bezier(.16,1,.3,1),transform 0.6s cubic-bezier(.16,1,.3,1);}
+.rv.on{opacity:1;transform:none;}
+.d1{transition-delay:0.12s;} .d2{transition-delay:0.24s;} .d3{transition-delay:0.36s;}
+
+/* ──────────────────────────────────────────
+   혜택 섹션
+   피그마: bg:#d9e6ff h:1240px
+   header: top:80px, h:101px
+   cards: left:580px top:220px w:760px
+────────────────────────────────────────── */
+.sec-benefits{background:#d9e6ff; padding:80px 0;}
+.sec-hd{text-align:center; margin-bottom:48px;}
+/* 피그마: sub SemiBold 26px tracking:-1.04px black */
+.s-sub{font-size:26px; font-weight:600; color:#000; letter-spacing:-1.04px; margin-bottom:8px;}
+/* 피그마: title ExtraBold 52px tracking:-2.08px gradient #2563ff→#003edb */
+.s-ttl-blue{
+  font-size:52px; font-weight:900; letter-spacing:-2.08px; line-height:normal;
+  background:linear-gradient(90deg,#2563ff,#003edb);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+
+/* 카드: bg:white rounded:10px px:30 py:40 */
+.b-card{background:#fff; border-radius:10px; padding:40px 30px; margin-bottom:20px; transition:transform 0.3s,box-shadow 0.3s;}
+.b-card:hover{transform:translateY(-4px); box-shadow:0 12px 40px rgba(25,105,255,0.1);}
+
+/* 칩: bg:#1969ff color:white SemiBold 18px px:16 py:8 radius:15px tracking:-0.72px */
+.chip{display:inline-flex; background:#1969ff; color:#fff; font-size:18px; font-weight:600; padding:8px 16px; border-radius:15px; letter-spacing:-0.72px; margin-bottom:13px;}
+
+/* 카드 제목: Bold 28px tracking:-1.12px color:#222 */
+.b-ttl{font-size:28px; font-weight:700; color:#222; letter-spacing:-1.12px; line-height:36px; margin-bottom:20px;}
+.b-ttl .hl{color:#1969ff;}
+.b-ttl .hl2{color:#1869ff;}
+
+/* benefit item: bg:#f3f5fa rounded:10px px:20 py:30 */
+.b-item{background:#f3f5fa; border-radius:10px; padding:30px 20px; display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; gap:16px; transition:background 0.2s;}
+.b-item:last-child{margin-bottom:0;}
+.b-item:hover{background:#e8edf8;}
+.bi-left{flex:1; min-width:0;}
+/* 피그마: title Bold 22px tracking:-0.44px black line-height:30px */
+.bi-tit{font-size:22px; font-weight:700; color:#000; letter-spacing:-0.44px; line-height:30px; margin-bottom:8px;}
+/* 피그마: desc Light 20px tracking:-0.6px black line-height:30px */
+.bi-desc{font-size:20px; font-weight:300; color:#000; letter-spacing:-0.6px; line-height:30px;}
+/* 피그마: link Medium 16px tracking:-0.32px #1969ff line-height:18px */
+.bi-link{display:inline-flex; align-items:center; gap:2px; font-size:16px; font-weight:500; color:#1969ff; letter-spacing:-0.32px; line-height:18px; margin-top:4px; cursor:pointer;}
+.bi-link img{width:16px; height:16px; object-fit:contain;}
+
+/* 이미지 박스들
+   피그마: 컨테이너 w:155 h:105 overflow:hidden
+   0원: h=258.65%=271.6 w=262.07%=406.2 left=-138.46%=-214.6 top=-81.88%=-86
+   1%:  h=258.65%=271.6 w=262.07%=406.2 left=-24.91%=-38.6  top=-68.54%=-72 */
+.img-box{position:relative; width:155px; height:105px; overflow:hidden; flex-shrink:0;}
+.img-box img{position:absolute; max-width:none; pointer-events:none; display:block;}
+.img-box.zero img{width:406.2px; height:271.6px; left:-214.6px; top:-86px;}
+.img-box.pct  img{width:406.2px; height:271.6px; left:-38.6px;  top:-72px;}
+/* 단말기: 피그마 w:134 h:123 object-cover (실제 inset:0 size:full) */
+.terminal-box{position:relative; width:134px; height:123px; overflow:hidden; flex-shrink:0;}
+.terminal-box img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; max-width:none;}
+
+/* ──────────────────────────────────────────
+   WHY 섹션 (node 12743-2180)
+   피그마: bg:gradient #000413→#001979 h:1171px
+   header: top:80px, h:101px
+   카드1(통합결제): top:220px left:580px w:760px px:30 py:40
+   카드2(해외카드): top:715px left:580px w:760px px:20 py:40
+────────────────────────────────────────── */
+.sec-why{background:linear-gradient(180deg,#000413 0%,#001979 100%); padding:80px 0;}
+
+/* header
+   피그마: sub SemiBold 26px tracking:-1.04px gradient #adc7fa→#74d1ff
+           title ExtraBold 52px tracking:-2.08px white w:456px */
+.why-hd{text-align:center; margin-bottom:48px;}
+.why-sub{
+  font-size:26px; font-weight:600; letter-spacing:-1.04px; margin-bottom:8px;
+  background:linear-gradient(90deg,#adc7fa,#74d1ff);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+.why-ttl{font-size:52px; font-weight:900; letter-spacing:-2.08px; color:#fff; line-height:normal;}
+
+/* 카드 공통: bg:white rounded:10px */
+.why-card{background:#fff; border-radius:10px; width:100%; margin-bottom:20px; transition:transform 0.3s,box-shadow 0.3s;}
+.why-card:hover{transform:translateY(-4px); box-shadow:0 16px 48px rgba(0,76,239,0.15);}
+.why-card:last-child{margin-bottom:0;}
+
+/* 카드1: px:30 py:40, 내부 flex col gap:24 items-center */
+.wc1{padding:40px 30px;}
+.wc1-inner{display:flex; flex-direction:column; align-items:center; gap:24px;}
+
+/* 일러스트 컨테이너
+   피그마: h:258px w:544px (node 12743:2366)
+   모든 자식이 absolute */
+.illust{position:relative; width:544px; height:258px; flex-shrink:0;}
+
+/* 타원 (Ellipse239)
+   피그마: -translate-x-1/2 -translate-y-1/2
+   left:calc(50%-8.5px) top:calc(50%+24.5px) h:141px w:579px
+   img inset: top:-4.26% left:-1.04% */
+.il-ellipse{
+  position:absolute;
+  left:calc(50% - 8.5px); top:calc(50% + 24.5px);
+  width:579px; height:141px;
+  transform:translate(-50%,-50%);
+}
+.il-ellipse img{position:absolute; top:-4.26%; left:-1.04%; width:calc(100% + 2.08%); height:auto; max-width:none; display:block;}
+
+/* PHONE 그룹
+   피그마: h:245px w:114px left:14px top:14px overflow:clip
+   내부 여러 svg vector들 → 합성 이미지로 처리 */
+.il-phone{position:absolute; left:14px; top:14px; width:114px; height:245px; overflow:hidden;}
+.il-phone img{position:absolute; inset:0; width:100%; height:100%; object-fit:contain; max-width:none;}
+
+/* CARD(카드단말기) 그룹
+   피그마: h:232px w:187px left:366px top:18px overflow:clip */
+.il-card{position:absolute; left:366px; top:18px; width:187px; height:232px; overflow:hidden;}
+.il-card img{position:absolute; inset:0; width:100%; height:100%; object-fit:contain; max-width:none;}
+
+/* KICC 로고 중앙
+   피그마: inset: 54.26% 36.81% 34.88% 33.64%
+   → top:140px left:183px w:161px h:28px overflow:clip */
+.il-kicc{position:absolute; top:140px; left:183px; width:161px; height:28px; overflow:hidden;}
+.il-kicc img{position:absolute; inset:0; width:100%; height:100%; object-fit:contain; max-width:none;}
+
+/* 텍스트 공통: flex col gap:10 items-center center w:full */
+.wcard-txt{display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center; width:100%;}
+/* 피그마: title Bold 32px tracking:-1.28px */
+.wcard-tit{font-size:32px; font-weight:700; color:#000; letter-spacing:-1.28px; line-height:normal; width:100%; text-align:center;}
+.wcard-tit .hl{color:#004cef;}
+/* 피그마: desc Medium 18px tracking:-0.72px #5e5e5e line-height:26px */
+.wcard-desc{font-size:18px; font-weight:500; color:#5e5e5e; letter-spacing:-0.72px; line-height:26px; text-align:center;}
+
+/* 카드2: px:20 py:40 내부 flex col gap:24 items-center */
+.wc2{padding:40px 20px;}
+.wc2-inner{display:flex; flex-direction:column; align-items:center; gap:24px;}
+
+/* 카드사 로고 그룹
+   피그마: content-start flex flex-wrap gap:[10px_20px] items-start overflow-clip
+   각 박스 76x76 (Diners 152x76) */
+.logo-grp{display:flex; flex-wrap:wrap; gap:10px 20px; align-items:flex-start; overflow:hidden; justify-content:center;}
+
+/* Mastercard: 76x76
+   inner: aspect[58/36], translate-x-1/2 left:50% top:25% bottom:25%
+   img: h:94.44% left:2.57% top:2.78% w:94.86% */
+.lb-mc{position:relative; width:76px; height:76px; flex-shrink:0;}
+.lb-mc .li{position:absolute; left:50%; top:25%; bottom:25%; transform:translateX(-50%); width:61.2px; overflow:hidden;}
+.lb-mc .li img{position:absolute; height:94.44%; left:2.57%; top:2.78%; width:94.86%; max-width:none; display:block;}
+
+/* VISA: 76x76 center, inner w:68 h:23
+   img: h:91.67% left:1.65% top:4.17% w:96.7% */
+.lb-visa{width:76px; height:76px; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.lb-visa .li{position:relative; width:68px; height:23px; overflow:hidden;}
+.lb-visa .li img{position:absolute; height:91.67%; left:1.65%; top:4.17%; width:96.7%; max-width:none; display:block;}
+
+/* JCB: 76x76 center, img w:76 h:59 object-cover */
+.lb-jcb{width:76px; height:76px; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.lb-jcb img{width:76px; height:59px; object-fit:cover;}
+
+/* AMEX: 76x76, img aspect[1000/998] top:0 left:0 right:0 */
+.lb-amex{position:relative; width:76px; height:76px; flex-shrink:0;}
+.lb-amex .li{position:absolute; left:0; right:0; top:0; aspect-ratio:1000/998; overflow:hidden;}
+.lb-amex .li img{width:100%; height:100%; object-fit:cover;}
+
+/* Diners: w:152 h:76, py:28, inner img w:133 h:36 */
+.lb-din{width:152px; height:76px; display:flex; align-items:center; justify-content:center; padding:28px 0; overflow:hidden; flex-shrink:0;}
+.lb-din img{width:133px; height:36px; object-fit:contain; flex-shrink:0;}
+
+/* ──────────────────────────────────────────
+   무료체험 섹션
+   피그마: bg:#1c1d22 h:1167px
+   header: top:80px h:171px gap:8px
+   카드들: top:281px left:580px w:760px
+   가비아 고객 파트: top:713px
+────────────────────────────────────────── */
+.sec-trial{background:#1c1d22; padding:80px 0;}
+.trial-hd{text-align:center; margin-bottom:48px;}
+/* 피그마: sub SemiBold 26px white tracking:-1.04px */
+.trial-sub{font-size:26px; font-weight:600; color:#fff; letter-spacing:-1.04px; margin-bottom:8px;}
+/* 피그마: title1 ExtraBold 52px gradient #00fab3→#48d7ff tracking:-2.08px */
+.trial-t1{font-size:52px; font-weight:900; letter-spacing:-2.08px; line-height:normal; background:linear-gradient(90deg,#00fab3,#48d7ff); -webkit-background-clip:text; -webkit-text-fill-color:transparent;}
+/* 피그마: title2 ExtraBold 52px gradient #48d7ff→#1d5dff tracking:-2.08px */
+.trial-t2{font-size:52px; font-weight:900; letter-spacing:-2.08px; line-height:normal; background:linear-gradient(90deg,#48d7ff,#1d5dff); -webkit-background-clip:text; -webkit-text-fill-color:transparent;}
+
+/* step bar: bg:#050101 rounded:10px px:20 py:10 */
+.step-bar{background:#050101; border-radius:10px; padding:10px 20px; display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:20px;}
+.st-w{font-size:18px; font-weight:500; color:#e5e7ef; letter-spacing:-0.72px; white-space:nowrap;}
+.st-d{font-size:18px; font-weight:500; color:#c2c5d2; letter-spacing:-0.72px; white-space:nowrap;}
+.st-arr{margin-top: 3px;width:16px; height:16px; object-fit:contain; flex-shrink:0;transform: rotate(180deg)}
+
+/* 쇼핑몰 카드들: flex gap:20px */
+.trial-cards{display:flex; gap:20px;}
+.tc{flex:1; border-radius:10px; padding:40px 24px; display:flex; flex-direction:column; align-items:center; gap:20px; transition:transform 0.3s;}
+.tc:hover{transform:translateY(-5px);}
+.tc-a{background:linear-gradient(180deg,rgba(69,121,255,0.5),rgba(41,73,153,0.5));}
+.tc-b{background:linear-gradient(180deg,rgba(22,142,255,0.5),rgba(0,112,191,0.5));}
+/* 피그마: label Bold 16px white tracking:-0.64px */
+.tc-lbl{font-size:16px; font-weight:700; color:#fff; letter-spacing:-0.64px;}
+
+/* clickn 로고: mask w:150 h:30 mask-size:150x29 */
+.clickn-logo{
+  position:relative; width:150px; height:30px; flex-shrink:0;
+  -webkit-mask-image:url('./img/clickn.svg');
+  -webkit-mask-size:150px 29px; -webkit-mask-repeat:no-repeat; -webkit-mask-position:0 0.002px;
+  mask-image:url('./img/clickn.svg');
+  mask-size:150px 29px; mask-repeat:no-repeat; mask-position:0 0.002px;
+}
+.clickn-logo img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
+/* firstmall 로고: mask w:150 h:29 mask-size:150x29 */
+.firstmall-logo{
+  position:relative; width:150px; height:29px; flex-shrink:0;
+  -webkit-mask-image:url('./img/firstmall.svg');
+  -webkit-mask-size:150px 29px; -webkit-mask-repeat:no-repeat; -webkit-mask-position:0 0;
+  mask-image:url('./img/firstmall.svg');
+  mask-size:150px 29px; mask-repeat:no-repeat; mask-position:0 0;
+}
+.firstmall-logo img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
+
+/* 피그마: desc Medium 18px #a2d5ff tracking:-0.72px line-height:26px */
+.tc-desc{font-size:18px; font-weight:500; color:#a2d5ff; letter-spacing:-0.72px; line-height:26px; text-align:center;}
+
+/* action 버튼: bg:rgba(255,255,255,0.1) rounded:10px py:20 max-w:290px */
+.act-btn{
+  background:rgba(255,255,255,0.1); border-radius:10px;
+  padding:20px; width:100%; max-width:290px;
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  font-family:'Noto Sans KR',sans-serif; font-size:24px; font-weight:700; color:#fff;
+  letter-spacing:-0.96px; cursor:pointer; border:none;
+  transition:background 0.2s, transform 0.15s;
+}
+.act-btn:hover{background:rgba(255,255,255,0.2); transform:scale(1.02);}
+.act-btn img{width:20px; height:20px; object-fit:contain; transform:rotate(180deg);}
+
+/* 구분선: 피그마 divider 이미지 or CSS 1px */
+.div-line{height:1px; background:rgba(255,255,255,0.12); margin:60px 0 0;}
+
+/* 가비아 고객 파트 */
+.gabia-hd{text-align:center; padding:40px 0 24px;}
+/* 피그마: label Bold 22px #3ae1ff tracking:-0.88px */
+.gabia-lbl{font-size:22px; font-weight:700; color:#3ae1ff; letter-spacing:-0.88px; margin-bottom:6px;}
+/* 피그마: title Bold 30px white tracking:-1.2px */
+.gabia-tit{font-size:30px; font-weight:700; color:#fff; letter-spacing:-1.2px;}
+
+/* 가비아 카드: py:30 */
+.gc-cards{display:flex; gap:10px;}
+.gc{flex:1; border-radius:10px; padding:30px 20px; display:flex; flex-direction:column; align-items:center; gap:20px; transition:transform 0.3s;}
+.gc:hover{transform:translateY(-4px);}
+.gc-a{background:linear-gradient(180deg,rgba(0,71,255,0.5),rgba(41,73,153,0.5));}
+.gc-b{background:linear-gradient(180deg,rgba(25,143,255,0.5),rgba(0,92,178,0.5));}
+/* 피그마: title Bold 22px white tracking:-0.88px */
+.gc-tit{font-size:22px; font-weight:700; color:#fff; letter-spacing:-0.88px; text-align:center;}
+
+/* ──────────────────────────────────────────
+   CTA 섹션
+   피그마: bg:gradient #002f51→#002bcf h:442px
+   content: top:80px w:462px gap:24px
+────────────────────────────────────────── */
+.sec-cta{
+  background:linear-gradient(90deg,#002f51,#002bcf);
+  padding:80px 20px; text-align:center;
+  display:flex; flex-direction:column; align-items:center; gap:20px;
+}
+/* 피그마: SemiBold 30px tracking:-1.2px gradient white→#37ffc0 */
+.clock{ font-size:30px; font-weight:600; letter-spacing:-1.2px;}
+.cta-badge{
+  font-size:30px; font-weight:600; letter-spacing:-1.2px;
+  background:linear-gradient(90deg,#fff,#37ffc0);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+/* 피그마: 로고row gap:8px */
+.cta-lrow{display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap;}
+/* KICC: w:118 h:23 */
+.cta-kicc{width:118px; height:23px; object-fit:contain;}
+/* X: 24x24 */
+.cta-x{width:24px; height:24px; object-fit:contain;}
+/* GabiaCNS: 피그마 컨테이너 w:155 h:26 overflow:hidden
+   img: h:166.67%*26=43.3px left:-5.33%*155=-8.3px top:-33.33%*26=-8.7px w:109.88%*155=170.3px */
+.cta-gabia{position:relative; width:155px; height:26px; overflow:hidden; flex-shrink:0;}
+.cta-gabia img{position:absolute; width:170.3px; height:43.3px; left:-8.3px; top:-8.7px; max-width:none; pointer-events:none;}
+/* 피그마: Regular 24px white tracking:-0.96px */
+.cta-evt{font-size:24px; font-weight:400; color:#fff; letter-spacing:-0.96px;}
+.cta-sub{font-size:24px; font-weight:400; color:#fff; letter-spacing:-0.96px;}
+/* 피그마: bg:white rounded:10px px:80 py:24 Bold 30px #143ce0 tracking:-1.2px */
+.cta-btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  background:#fff; border-radius:10px; padding:24px 80px;
+  cursor:pointer; border:none; margin-top:4px;
+  font-family:'Noto Sans KR',sans-serif; font-size:30px; font-weight:700;
+  color:#143ce0; letter-spacing:-1.2px;
+  position:relative; overflow:hidden;
+  transition:transform 0.25s, box-shadow 0.25s;
+}
+.cta-btn::after{
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,0.55) 50%,transparent 65%);
+  transform:translateX(-100%); transition:transform 0.5s;
+}
+.cta-btn:hover{transform:translateY(-3px); box-shadow:0 14px 42px rgba(20,60,224,0.28);}
+.cta-btn:hover::after{transform:translateX(100%);}
+
+/* ──────────────────────────────────────────
+   FAQ 섹션
+   피그마: bg:white h:614px
+   content: top:80px w:760px gap:40px
+────────────────────────────────────────── */
+.sec-faq{background:#fff; padding:80px 20px;}
+.faq-hd{text-align:center; margin-bottom:40px;}
+/* 피그마: label SemiBold 20px #002cad */
+.faq-lbl{font-size:20px; font-weight:600; color:#002cad; margin-bottom:10px;}
+/* 피그마: title SemiBold 30px black tracking:-1.2px */
+.faq-tit{font-size:30px; font-weight:600; color:#000; letter-spacing:-1.2px;}
+.faq-wrap{max-width:760px; margin:0 auto;}
+/* 피그마: item border:1px #ddd rounded:10px p:20 gap:10 */
+.faq-item{border:1px solid #ddd; border-radius:10px; padding:20px; margin-bottom:10px; transition:border-color 0.2s, box-shadow 0.2s;}
+.faq-item:hover{border-color:#1969ff; box-shadow:0 4px 20px rgba(25,105,255,0.08);}
+.faq-q{display:flex; align-items:center; gap:10px;}
+/* 피그마: Q badge bg:#216dff rounded:999px 25x25 SemiBold 12px white */
+.q-dot{width:25px; height:25px; border-radius:50%; background:#216dff; color:#fff; font-size:12px; font-weight:600; flex-shrink:0; display:flex; align-items:center; justify-content:center;}
+/* 피그마: 질문 Medium 18px #222 tracking:-0.72px */
+.q-txt{font-size:18px; font-weight:500; color:#222; letter-spacing:-0.72px;}
+/* 피그마: 답변 Regular 14px #444 px:34 line-height:1.4 */
+.faq-a{padding:10px 0 0 35px; font-size:14px; font-weight:400; color:#444; line-height:1.4;}
+.faq-a a{color:inherit; text-decoration:underline;}
+
+/* ──────────────────────────────────────────
+   유의사항 섹션
+   피그마: bg:#eff1f5 h:410px
+   card: top:80px w:760px bg:white border:1px #ddd rounded:10px px:30 py:20
+────────────────────────────────────────── */
+.sec-notice{background:#eff1f5; padding:60px 20px 72px;}
+.notice-card{max-width:760px; margin:0 auto; background:#fff; border:1px solid #ddd; border-radius:10px; padding:20px 30px;}
+/* 피그마: title Medium 16px #222 tracking:-0.64px */
+.notice-ttl{font-size:16px; font-weight:500; color:#222; letter-spacing:-0.64px; margin-bottom:12px;}
+/* 피그마: items Regular 14px #444 line-height:26px list-disc ms:21px */
+.notice-ul{padding-left:21px; list-style:disc;}
+.notice-ul li{font-size:14px; font-weight:400; color:#444; line-height:26px;}
+
+/* ──────────────────────────────────────────
+   RESPONSIVE
+────────────────────────────────────────── */
+@media(max-width:1400px){
+  .hero-inner{margin-top:40px;}
+  .h-t1{font-size:52px;} .h-t2{font-size:58px;}
+}
+@media(max-width:900px){
+  .hero-inner{margin-top:36px;}
+  .h-t1{font-size:38px; letter-spacing:-1.5px;}
+  .h-t2{font-size:42px; letter-spacing:-1.2px;}
+  .h-date{font-size:16px;}
+  .pill{width:150px; height:80px;}
+  .pill-lbl{font-size:18px;}
+  .pill-val{font-size:28px;} .pill-val .unit{font-size:24px;}
+  .ev-kicc{width:80px; height:16px;}
+  .ev-x{width:16px; height:16px;}
+  .ev-gabia{width:90px; height:22px;}
+  .ev-txt{font-size:16px;}
+  .s-ttl-blue{font-size:36px;}
+  .why-ttl{font-size:36px;}
+  .trial-t1,.trial-t2{font-size:36px;}
+  .illust{width:100%; max-width:544px; height:0; padding-bottom:47.4%;}
+  .il-ellipse{width:106.4%; left:calc(50% - 1.56%); top:calc(50% + 9.5%); height:auto; aspect-ratio:579/141;}
+  .il-phone{left:2.57%; top:5.43%; width:20.96%; height:94.96%;}
+  .il-card{left:67.28%; top:6.98%; width:34.38%; height:89.92%;}
+  .il-kicc{top:54.26%; left:33.64%; width:29.6%; height:10.85%;}
+}
+@media(max-width:640px){
+  .hero-inner{margin-top:28px;}
+  .h-t1{font-size:30px;} .h-t2{font-size:36px;margin-bottom: 20px;}
+  .h-date{font-size:13px; margin-bottom:20px;}
+  .pills{gap:6px;}
+  .pill{width:120px; height:68px;}
+  .pill-lbl{font-size:13px; line-height:24px;}
+  .pill-val{font-size:20px; line-height:28px;} .pill-val .unit{font-size:16px;}
+  .ev-badge{padding:8px 12px; gap:5px; margin-bottom:16px;}
+  .ev-kicc{width:60px; height:12px;}
+  .ev-gabia{width:70px; height:17px;}
+  .ev-txt{font-size:13px;}
+  .sec-benefits,.sec-why,.sec-trial{padding:52px 0;}
+  .sec-hd,.trial-hd,.why-hd{margin-bottom:28px;}
+  .s-sub{font-size:18px;}
+  .s-ttl-blue{font-size:34px;}
+  .why-sub{font-size:18px;}
+  .why-ttl{font-size:26px;}
+  .trial-sub{font-size:18px;}
+  .trial-t1,.trial-t2{font-size:26px;}
+  .b-card{padding:24px 16px;}
+  .b-ttl{font-size:20px; line-height:28px;}
+  .bi-tit{font-size:18px;}
+  .bi-desc{font-size:16px;}
+  .b-item{flex-direction:row; align-items:flex-start;}
+  .img-box{width:110px; height:75px;}
+  .img-box.zero img{width:289px; height:194px; left:-153px; top:-61px;}
+  .img-box.pct  img{width:289px; height:194px; left:-27px;  top:-51px;}
+  .terminal-box{width:100px; height:92px;}
+  .wcard-tit{font-size:22px;} .wcard-desc{font-size:15px;}
+  .wc1{padding:28px 16px;}
+  .wc2{padding:28px 16px;}
+  .trial-cards,.gc-cards{flex-direction:column;}
+  .act-btn{font-size:18px;}
+  .logo-grp{gap:8px 12px;}
+  .lb-mc,.lb-visa,.lb-jcb,.lb-amex{width:56px; height:56px;}
+  .lb-mc .li{width:45.1px;}
+  .lb-visa .li{width:50px; height:17px;}
+  .lb-jcb img{width:56px; height:43px;}
+  .lb-din{width:112px; height:56px; padding:20px 0;}
+  .lb-din img{width:98px; height:26px;}
+  .cta-badge.clock{font-size:22px;}
+  .cta-btn{font-size:20px; padding:18px 36px;}
+  .cta-kicc{width:80px; height:16px;}
+  .cta-gabia{width:100px; height:17px;}
+  .cta-gabia img{width:109.9px; height:28.3px; left:-5.3px; top:-5.7px;}
+  .gabia-tit{font-size:20px;}
+  .step-bar{gap:6px; padding:8px 12px;}
+  .st-w,.st-d{font-size:13px;}
+}
