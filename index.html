@@ -517,6 +517,15 @@ html{scroll-padding-top:76px}
 /* 최종 검수: 키보드 초점 표시(따로 정해 둔 곳은 그 모양 유지) · 본문으로 건너뛰기 */
 :where(a,button,[tabindex]):focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .skip{position:fixed;left:12px;top:-80px;z-index:300;background:#fff;color:#000;padding:13px 16px;border-radius:6px;font:600 14px/1 var(--sans);mix-blend-mode:normal}.skip:focus{top:12px}
+/* 누르는 메뉴는 조금 크게: 분류 필터·Prev/Next 13px, 위 메뉴·목록 오른쪽 정보 12.5px (보조 표기는 11px 그대로) */
+.flt button,.fnav button{font-size:13px}
+.top nav a,.top .r>a,.mbtn{font-size:12.5px}
+.row>.lab{font-size:12.5px}
+/* 목록의 LIVE ↗ : 실제 페이지로 가는 별도 링크 */
+.row{position:relative}.row .ra::after{content:"";position:absolute;inset:0}
+.row a.lv{position:relative;z-index:2;border:1px solid currentColor;border-radius:99px;padding:5px 9px 4px;font-size:10.5px;transition:background .25s,color .25s}
+.row a.lv:hover,.row a.lv:focus-visible{background:var(--gold);color:#07100f;border-color:var(--gold)}
+@media(max-width:900px){.row a.lv{padding:8px 11px 7px;margin-block:-4px}}
 </style>
 </head>
 <body>
@@ -763,9 +772,10 @@ const pk = $('#peek');
 const CATS = [['all','All',null],['promotion','Promotion',['Promotion Page','Landing Page']],['uiux','UI/UX',['UI/UX Design','Web UI Design','Web App']],['detail','Detail',['Detail Page']],['social','Social & Motion',['SNS Contents','Motion Video']]];
 const catOf = w => (CATS.find(c => c[2] && c[2].includes(w.type)) || [''])[0];
 /* 보조 라벨: 실제로 그 내용이 있는 작업만. LIVE·BEFORE & AFTER 는 작업 페이지에 실제 링크·비교 화면이 있는 것만 손으로 적음 */
-const LIVE = ['kicc-landing','ploop'], BEFAFT = ['clickn-plan'];
-const tagsOf = w => [LIVE.includes(w.slug) && 'Live ↗', (w.vids || []).length && 'Video', BEFAFT.includes(w.slug) && 'Before & After', w.client === 'Personal Project' && 'Personal'].filter(Boolean);
-$('#rows').innerHTML = DATA.works.map((w,i) => `<a class="row" href="${link(w.slug)}" data-c="${catOf(w)}" data-img="${thumb(w.slug)}"><span class="lab gold">${String(i+1).padStart(2,'0')}</span><strong>${esc(w.name)}${tagsOf(w).map(t => `<em class="tg">${t.replace('&', '&amp;')}</em>`).join('')}</strong><span class="lab">${esc(w.client)}</span><span class="lab">${esc(w.type)}</span><span class="lab">${esc(w.year)}</span></a>`).join('');
+const LIVE = { 'kicc-landing': A('live/kicc/index.html'), 'ploop': 'https://zaen92.github.io/PLOOP/' }, BEFAFT = ['clickn-plan']; // LIVE: 작업 페이지의 Live 링크와 같은 주소
+const tagsOf = w => [(w.vids || []).length && 'Video', BEFAFT.includes(w.slug) && 'Before & After', w.client === 'Personal Project' && 'Personal'].filter(Boolean);
+/* 줄 전체가 작업 페이지 링크(제목 링크를 줄 크기로 늘림)이고, LIVE ↗ 만 그 위에 따로 놓인 실제 페이지 링크 */
+$('#rows').innerHTML = DATA.works.map((w,i) => `<div class="row" data-c="${catOf(w)}" data-img="${thumb(w.slug)}"><span class="lab gold">${String(i+1).padStart(2,'0')}</span><strong><a class="ra" href="${link(w.slug)}">${esc(w.name)}</a>${LIVE[w.slug] ? `<a class="tg lv" href="${LIVE[w.slug]}" target="_blank" rel="noopener" aria-label="${esc(w.name.replace(/\n/g, ' '))} 실제 페이지 새 창으로 열기">Live ↗</a>` : ''}${tagsOf(w).map(t => `<em class="tg">${t.replace('&', '&amp;')}</em>`).join('')}</strong><span class="lab">${esc(w.client)}</span><span class="lab">${esc(w.type)}</span><span class="lab">${esc(w.year)}</span></div>`).join('');
 $('#flt').innerHTML = CATS.map(([k, t]) => `<button type="button" data-c="${k}" aria-pressed="false">${t.replace('&', '&amp;')} (${k === 'all' ? N : DATA.works.filter(w => catOf(w) === k).length})</button>`).join('');
 { const rowsEl = $('#rows');
   const setCat = (c, anim) => { if (!CATS.some(x => x[0] === c)) c = 'all';
