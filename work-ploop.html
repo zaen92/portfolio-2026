@@ -125,6 +125,7 @@ a{color:inherit;text-decoration:none}
 .dsc .bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--gold)}
 .shots{background:#141615;border-left:1px solid var(--rule);padding:clamp(28px,3.4vw,60px) clamp(20px,5vw,96px) clamp(40px,4.4vw,76px);display:grid;gap:clamp(30px,3.4vw,56px)}
 .scene{position:relative;aspect-ratio:5/4;border-radius:10px;overflow:hidden;background:#151716 center/cover no-repeat;container-type:inline-size}
+.sci{position:absolute;background:center/100% 100% no-repeat}
 .ps{position:absolute;border-radius:.2cqw;overflow:hidden;background:#eef1f6}
 .sc{position:absolute;inset:0;overflow:hidden}
 .sc img{width:100%;height:auto}
@@ -396,8 +397,10 @@ const isEn = s => !/[가-힣]/.test(s);
 const pad = n => String(n).padStart(2, '0');
 const ph = W.photo;
 // 표지 기기 사진: 초록 화면 자리에 실제 화면을 넣음
-const sceneFig = ph ? `<figure class="rv"><div class="scene" style="background-image:url(${ph.img})">${ph.rects.map((r, i) => { const s = ph.screens[i] || ph.screens[0];
-  return `<div class="ps" style="border-radius:${ph.r || .2}cqw;left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%">${s.video ? `<video src="${A(s.video)}" muted loop playsinline autoplay style="width:100%;height:100%;object-fit:contain;background:#000"></video>` : `<div class="sc${ph.fit ? ' fit' : ''}"${ph.fit ? '' : ' data-auto'}>${s.imgs.map(p => `<img src="${A(p)}" alt="">`).join('')}</div>`}</div>`; }).join('')}</div><figcaption class="lab"><span>01 — Mockup</span><span></span></figcaption></figure>` : '';
+/* 표지 목업: 기기 사진의 위쪽 빈 배경을 덜어 내고 기기를 1.12배로 보여 줌(사진 원본은 그대로, 보이는 범위만 조절) */
+const pz = ph && (() => { const Z = 1.12, cw = 100 / Z, cx = (100 - cw) / 2, top = Math.min(...ph.rects.map(r => r[1])), bot = Math.max(...ph.rects.map(r => r[1] + r[3])), cy = Math.max(0, top - 10), ch = Math.min(100, bot + 11) - cy; return { Z, ar: (5 * cw) + '/' + (4 * ch), st: `width:${1e4 / cw}%;height:${1e4 / ch}%;left:${-cx / cw * 100}%;top:${-cy / ch * 100}%` }; })();
+const sceneFig = ph ? `<figure class="rv"><div class="scene" style="aspect-ratio:${pz.ar}"><div class="sci" style="${pz.st};background-image:url(${ph.img})">${ph.rects.map((r, i) => { const s = ph.screens[i] || ph.screens[0];
+  return `<div class="ps" style="border-radius:${(ph.r || .2) * pz.Z}cqw;left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%">${s.video ? `<video src="${A(s.video)}" muted loop playsinline autoplay style="width:100%;height:100%;object-fit:contain;background:#000"></video>` : `<div class="sc${ph.fit ? ' fit' : ''}"${ph.fit ? '' : ' data-auto'}>${s.imgs.map(p => `<img src="${A(p)}" alt="">`).join('')}</div>`}</div>`; }).join('')}</div></div><figcaption class="lab"><span>01 — Mockup</span><span></span></figcaption></figure>` : '';
 let n = sceneFig ? 1 : 0;
 const live0 = W.bands.flatMap(b => b.links)[0], live = W.liveUrl ? { href: W.liveUrl, t: (live0 || {}).t || '실제 서비스 열기' } : live0, liveHref = live ? (/^https?:/.test(live.href) ? live.href : A(live.href)) : '';
 const sid = it => 's-' + ((it.src || '').match(/([\w-]+)\.\w+$/) || [])[1];
