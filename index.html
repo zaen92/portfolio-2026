@@ -424,6 +424,83 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .idc{aspect-ratio:auto;padding:9% 7% 20%}.tk{aspect-ratio:auto}.tk>div+div{padding-top:15%}.tk>div{padding:12% 6% 6%}.bluep{padding:14% 6% 10% 17%}
 }
 @media(max-width:600px){.values{grid-template-columns:1fr;gap:14px}}
+
+/* ── 2026-12 개선: 메뉴·첫 화면·필터 등 (기존 톤 유지, 새 장식 없음) ── */
+html{scroll-padding-top:76px}
+.top nav a,.top .r a{padding:10px 8px;margin:-10px -8px}
+.top nav a::after,.top .r a::after{left:8px;right:8px;bottom:5px}
+.top.fill a.act{color:var(--gold)}.top.fill a.act::after{transform:scaleX(1)}
+.top a:focus-visible,.mnav a:focus-visible,.fnav button:focus-visible,.flt button:focus-visible,.fstrip:focus-visible,.wl a:focus-visible,.rl:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+.mbtn{display:none;font:inherit;letter-spacing:inherit;text-transform:uppercase;color:inherit;padding:10px 0 10px 12px}
+.mnav{position:fixed;inset:62px 0 auto;z-index:59;display:grid;padding:4px 2.4vw 12px;background:rgba(13,14,13,.97);border-bottom:1px solid var(--line)}
+.mnav[hidden]{display:none}
+.mnav a{display:flex;justify-content:space-between;padding:16px 2px;border-bottom:1px solid var(--line);font-size:12px}
+.mnav a:last-child{border-bottom:0}
+@media(max-width:900px){.mbtn{display:block}.top .r>a{display:none}}
+@media(min-width:901px){.mnav{display:none!important}}
+
+.hero .hs{margin-top:clamp(26px,2.8vw,46px);font:400 clamp(15px,1.2vw,18px)/1.7 var(--sans);letter-spacing:-.01em;color:#cdd3d1;opacity:0;transform:translateY(14px);transition:opacity .9s .75s,transform 1.1s .75s cubic-bezier(.16,.8,.2,1)}
+.ready .hero .hs{opacity:1;transform:none}
+.hero .go{margin-top:clamp(26px,2.8vw,46px);padding:12px 3px 5px;font-size:12px;transition:color .25s}
+.hero .go:hover{color:var(--gold)}
+
+.who{padding-top:16vh}
+.who h2 .lo{max-width:700px;font-size:clamp(17px,1.4vw,23px);line-height:1.7}
+.who h2 .lo .pp{display:block}.who h2 .lo .pp+.pp{margin-top:.9em}
+.values>div{border-top:1px solid var(--line);padding-top:14px}
+.values b{display:block;margin:12px 0 10px;font:600 clamp(17px,1.35vw,21px)/1.35 var(--sans);letter-spacing:-.03em}
+
+.idc .ph{position:relative;overflow:hidden;outline:0;background:linear-gradient(150deg,#e3eae8,#bccac7)}
+.idc .ph span{position:relative;z-index:1;font:italic 400 clamp(15px,2.2vw,34px)/1 var(--serif);letter-spacing:-.02em;text-transform:none;color:#1f5a60}
+.idc .ph::after{content:"";position:absolute;right:-22%;bottom:-16%;width:74%;aspect-ratio:1;border-radius:50%;background:conic-gradient(from 40deg,#9fe3dc,#b9c8ff,#e3f3c8,#9fd7f0,#9fe3dc);opacity:.5;mix-blend-mode:multiply}
+@media(min-width:901px){a.stamp{display:block}}
+.folder.live>a.stamp:hover,.folder>a.stamp:focus-visible{scale:1.09;rotate:-2deg;z-index:30}
+.folder>a.stamp:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.stamp em{position:absolute;left:50%;top:106%;translate:-50% 0;white-space:nowrap;font:500 9px/1 var(--mono);font-style:normal;letter-spacing:.05em;text-transform:uppercase;background:#0d0e0d;color:#e6ebe9;padding:5px 7px;opacity:0;transition:opacity .25s;pointer-events:none}
+.stamp:hover em,.stamp:focus-visible em{opacity:1}
+
+.work{padding-bottom:8vh}
+.wl{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:6px 30px}
+.wl a{color:var(--fg);border-bottom:1px solid currentColor;padding:10px 2px 3px;transition:color .25s}
+.wl a:hover{color:var(--gold)}
+.fnav{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 2.4vw 0}
+.fnav button{font:inherit;letter-spacing:inherit;text-transform:uppercase;color:var(--fg);padding:12px 4px;transition:color .25s}
+.fnav button:hover{color:var(--gold)}.fnav button:disabled{color:#4b5351}
+.fpos{display:flex;align-items:center;gap:14px;color:var(--gold)}
+.fpos i{position:relative;width:clamp(70px,14vw,220px);height:1px;background:#3a3d39}
+.fpos b{position:absolute;left:0;top:0;height:1px;background:var(--gold);transition:width .4s cubic-bezier(.16,.8,.2,1)}
+.c2.link{width:44px;height:44px;margin:-22px}
+.c2.text{width:64px;height:64px;margin:-32px}
+
+.nums{padding-top:10vh}
+.say p span{margin:0 0 18px;max-width:none}
+.say p b{font-size:clamp(26px,3vw,50px)}
+
+.idx{padding-top:11vh}
+.flt{display:flex;flex-wrap:wrap;gap:4px 28px;margin:-6px 0 20px}
+.flt button{font:inherit;letter-spacing:inherit;text-transform:uppercase;color:var(--dim);padding:10px 0 6px;border-bottom:1px solid transparent;transition:color .25s,border-color .25s}
+.flt button:hover{color:var(--fg)}
+.flt button.on{color:var(--gold);border-color:var(--gold)}
+.rows{border-bottom:1px solid var(--line);overflow:hidden;transition:height .38s cubic-bezier(.16,.8,.2,1),opacity .17s}
+.rows.sw{opacity:0}
+.row[hidden]{display:none}.row:last-child{border-bottom:0}
+.row .tg{display:inline-block;margin-left:12px;font:500 10px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;font-style:normal;color:var(--gold);white-space:nowrap;vertical-align:middle}
+
+.svc{padding-top:14vh}
+.card .kt{margin:16px 0 0;font:600 15px/1.4 var(--sans);letter-spacing:-.02em;color:var(--fg)}
+.card .kt+p{margin-top:10px}
+
+.exp .tm{display:block;margin-top:7px;font:500 12.5px/1.5 var(--sans);color:var(--dim)}
+.exp .bl{position:relative;padding-left:15px}
+.exp .bl::before{content:"";position:absolute;left:0;top:.82em;width:7px;height:1px;background:var(--gold)}
+.exp li:first-child b{font-size:26px}.exp li:first-child p{color:#d3d9d7}
+.rl{display:inline-block;margin-top:18px;padding:10px 2px 4px;border-bottom:1px solid currentColor;color:var(--gold)}
+
+.ctl div{position:relative}
+.ctl dd{overflow-wrap:anywhere}
+.ctl dd a.full::after{content:"";position:absolute;inset:0}
+@media(max-width:900px){.fnav button{padding:12px 0}.exp li:first-child b{font-size:22px}.ctl dd.s{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.hero .hs{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -432,29 +509,31 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <header class="top lab">
   <a class="me" href="#hero"><span class="mono-g">J</span><span>Kim Jaein<br><em class="sub" style="font-style:normal">Web · Promotion Designer</em></span></a>
-  <nav><a href="#about">About me</a><a href="#services">Services</a><a href="#work">My work</a></nav>
-  <div class="r"><span>[Seoul <span id="clock"></span>]</span><a href="#contact">Contact me</a></div>
+  <nav><a href="#about" data-k="about">About</a><a href="#work" data-k="work">Work</a><a href="#services" data-k="services">Services</a><a href="resume.html" target="_blank" rel="noopener">Resume ↗</a></nav>
+  <div class="r"><span>[Seoul <span id="clock"></span>]</span><a href="#contact" data-k="contact">Contact</a><button class="mbtn" type="button" id="mbtn" aria-expanded="false" aria-controls="mnav">Menu</button></div>
 </header>
+<nav class="mnav lab" id="mnav" aria-label="메뉴" hidden><a href="#about">About</a><a href="#work">Work</a><a href="#services">Services</a><a href="resume.html" target="_blank" rel="noopener">Resume <span>↗</span></a><a href="#contact">Contact</a></nav>
 
 <section class="hero" id="hero">
   <video id="bgv" muted loop autoplay playsinline></video>
   <div class="hero-in">
-    <p class="pre">Web &amp; Promotion Design</p>
+    <p class="pre">Web &amp; Promotion Designer</p>
     <h1 id="name"></h1>
-    <a class="go lab" href="#work">View the goods</a>
+    <p class="hs">이커머스와 SaaS 분야에서 6년 이상<br>서비스 화면과 프로모션을 디자인해 왔습니다.</p>
+    <a class="go lab" href="#work">View projects ↗</a>
   </div>
   <div class="hero-foot lab gold"><span>[2026]</span><span>[Scroll]</span><span id="hc"></span></div>
 </section>
 
 <section class="who" id="about">
   <p class="lab">Who I am</p>
-  <h2 class="rv"><b>이커머스와 SaaS 서비스의<br>캠페인을 디자인합니다.</b><span class="lo">하나의 캠페인을 이벤트 페이지, 상세페이지, SNS 콘텐츠, 모션 영상까지 <i>매체에 맞게</i> 풀어내고, 디자인이 실제 화면에서 어떻게 <span class="ring"><i>구현될지</i><svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M5 23C3 9 40 2 70 4S99 16 96 27 60 40 30 37 1 30 9 13"/></svg></span> 함께 생각합니다.</span></h2>
+  <h2 class="rv"><b>이커머스와 SaaS 서비스의<br>화면과 콘텐츠를 디자인합니다.</b><span class="lo"><span class="pp">쇼핑몰 운영자가 매일 사용하는 관리 화면부터 고객이 처음 마주하는 프로모션까지, 다양한 목적의 웹 화면을 만들어 왔습니다.</span><span class="pp">복잡한 정보는 <i>이해하기 쉽게</i> 정리하고, 브랜드가 전달하려는 메시지는 <span class="ring"><i>매체의 특성</i><svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M5 23C3 9 40 2 70 4S99 16 96 27 60 40 30 37 1 30 9 13"/></svg></span>에 맞게 표현합니다.</span></span></h2>
   <p class="lab" style="margin-top:11vh">My values</p>
   <div class="values rv">
-    <p><b>캠페인 단위로.</b> 페이지 한 장이 아니라 캠페인 전체를 봅니다. 이벤트 페이지부터 상세페이지, SNS, 영상까지 한 흐름으로 맞춥니다.</p>
-    <p><b>매체에 맞게.</b> 같은 메시지라도 랜딩페이지, 피드, 영상 길이에 따라 구성과 리듬을 다시 짭니다.</p>
-    <p><b>구현까지.</b> HTML·CSS 퍼블리싱 경험으로 시안 단계부터 실제 화면에서 어떻게 움직일지 함께 고려합니다.</p>
-    <p><b>AI와 함께.</b> 생성형 AI로 이미지·영상 콘텐츠와 디자인 리소스를 만들고, Figma 시안을 실제 페이지로 구현합니다.</p>
+    <div><span class="lab gold">01</span><b>정보의 순서를 고민합니다.</b><p>사용자가 가장 먼저 확인해야 하는 정보를 찾고, 그에 맞춰 화면의 구조와 시각적 위계를 설계합니다.</p></div>
+    <div><span class="lab gold">02</span><b>매체에 따라 표현을 달리합니다.</b><p>같은 메시지도 랜딩페이지에서는 정보의 흐름으로, SNS에서는 한눈에 읽히는 비주얼로, 영상에서는 장면의 전환과 리듬으로 전달합니다.</p></div>
+    <div><span class="lab gold">03</span><b>구현 과정을 이해합니다.</b><p>HTML·CSS 퍼블리싱 경험을 바탕으로 반응형 레이아웃과 인터랙션, 실제 구현 환경까지 고려해 디자인합니다.</p></div>
+    <div><span class="lab gold">04</span><b>AI를 실무에 활용합니다.</b><p>생성형 AI를 활용해 이미지와 영상 소스를 제작하고, Figma 시안을 실제로 동작하는 웹페이지로 구현합니다.</p></div>
   </div>
 </section>
 
@@ -462,14 +541,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <section class="work" id="work">
   <div class="wt"><b>WO</b><i class="ln"></i><div class="slot"><div class="im" id="slotIm"></div><div class="cp lab"><span id="slotName"></span><span class="gold" id="slotNo"></span></div></div><i class="ln"></i><b>RK</b></div>
-  <p class="wl lab gold" id="fcount"></p>
-  <div class="fstrip" id="fstrip"></div>
+  <p class="wl lab gold"><span id="fcount"></span><a id="allL" href="#all-work"></a></p>
+  <div class="fstrip" id="fstrip" tabindex="0" role="region" aria-label="대표 프로젝트 — 좌우 방향키로 넘기기"></div>
+  <div class="fnav lab"><button type="button" id="fprev" aria-label="이전 프로젝트">← Prev</button><span class="fpos"><span id="fno" aria-live="polite"></span><i><b id="fbar"></b></i></span><button type="button" id="fnext" aria-label="다음 프로젝트">Next →</button></div>
   <div class="nums" id="nums"></div>
   <div class="say">
     <h3 id="sayL"></h3>
-    <div><p><b>하나의 캠페인을<br>매체에 맞게 풀어냅니다.</b><span>이벤트 페이지, 서비스 화면, 상세페이지, SNS 콘텐츠, 모션 영상까지.</span></p>
+    <div><p><span>프로모션과 서비스 UI, 제품 상세페이지, 소셜 콘텐츠와 영상까지.</span><b>다양한 환경에서 브랜드와<br>서비스를 표현해 왔습니다.</b></p>
     <a class="story lab" href="#services">Read my services <span>→</span></a></div>
   </div>
+</section>
+
+<section class="idx" id="all-work">
+  <div class="hd"><h2>All <i>work</i></h2><span class="lab gold" id="icount" aria-live="polite"></span></div>
+  <div class="flt lab" id="flt" role="group" aria-label="작업 분류"></div>
+  <div class="rows" id="rows"></div>
 </section>
 
 <section class="svc" id="services">
@@ -477,13 +563,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <div id="cards"></div>
 </section>
 
-<section class="idx">
-  <div class="hd"><h2>All <i>work</i></h2><span class="lab gold" id="icount"></span></div>
-  <div class="rows" id="rows"></div>
-</section>
-
-<section class="exp">
-  <p class="lab">Experience</p>
+<section class="exp" id="experience">
+  <div><p class="lab">Experience</p><a class="rl lab" href="resume.html" target="_blank" rel="noopener">이력서 보기 ↗</a></div>
   <div><ul id="exp"></ul><div class="tools" id="tools"></div></div>
 </section>
 
@@ -525,18 +606,16 @@ $('#name').innerHTML = [...'KIM JAEIN'].map((c,i) => `<span style="transition-de
 /* 서류철 (April) — 전부 재인 님 정보로 채움 */
 const c0 = P.career[0];
 const brands = ['클릭엔','퍼스트몰','이셀러스','KICC','ETUDE','하이셀링','PETOI'];
+const ABOUT = ['가비아씨엔에스 디자인팀에서 클릭엔, 퍼스트몰, 이셀러스 등 다양한 서비스의 웹 디자인을 담당했습니다.', '관리자와 고객이 사용하는 서비스 화면을 설계하고, 시즌 프로모션과 제휴 이벤트, 제품 상세페이지, SNS 콘텐츠 및 홍보 영상을 제작했습니다.', '퍼블리싱 실무 경험을 바탕으로 디자인 이후의 구현 과정까지 고려하며 작업합니다.'];
 $('#folder').innerHTML = `
   <i class="fbg"></i><i class="stitch"></i><span class="flabel lab">Portfolio — 2026</span>
   <i class="clip"></i><i class="tape"></i>
-  <div class="idc"><h4>Creative License</h4><div class="rowz"><div class="ph"><span>Photo</span></div><dl>
-    <dt>Name</dt><dd>${esc(P.name)}</dd><dt>Occupation</dt><dd>Web · Promotion Designer</dd><dt>On duty since</dt><dd>2017</dd><dt>Works on file</dt><dd>${N} projects</dd></dl></div><p class="sig">Jaein</p></div>
-  <div class="stamp" style="left:37.5%;top:5%;width:11%;transform:rotate(5deg);z-index:10"><img src="${thumb('etude-global')}" alt=""></div>
-  <div class="stamp" style="left:38.2%;top:20.5%;width:10.5%;transform:rotate(-6deg);z-index:10"><img src="${thumb('detail-juabit')}" alt=""><i>SEOUL<br>2026</i></div>
-  <div class="stamp" style="left:3.5%;top:84%;width:12%;transform:rotate(-4deg);z-index:10"><img src="${thumb('hiselling')}" alt=""></div>
-  <div class="stamp" style="left:18.5%;top:85%;width:11.5%;transform:rotate(5deg);z-index:10"><img src="${thumb('clickn-spring')}" alt=""><i>PAR<br>AVION</i></div>
+  <div class="idc"><h4>Creative License</h4><div class="rowz"><div class="ph" aria-hidden="true"><span>Kj</span></div><dl>
+    <dt>Name</dt><dd>${esc(P.name)}</dd><dt>Occupation</dt><dd>Web · Promotion Designer</dd><dt>Design since</dt><dd>2018</dd><dt>Works on file</dt><dd>${N} projects</dd></dl></div><p class="sig">Jaein</p></div>
+  ${[['etude-global','left:37.5%;top:5%;width:11%;transform:rotate(5deg)',''],['detail-juabit','left:38.2%;top:20.5%;width:10.5%;transform:rotate(-6deg)','<i>SEOUL<br>2026</i>'],['hiselling','left:3.5%;top:84%;width:12%;transform:rotate(-4deg)',''],['clickn-spring','left:18.5%;top:85%;width:11.5%;transform:rotate(5deg)','<i>PAR<br>AVION</i>']].map(([s, st, mark]) => `<a class="stamp" href="${link(s)}" aria-label="${esc(W[s].name)} 작업 보기" style="${st};z-index:10"><img src="${thumb(s)}" alt="">${mark}<em>${esc(W[s].name)} ↗</em></a>`).join('')}
   <div class="rc"><h5>Tool Receipt</h5>${P.tools.map((t,i) => `<p><span>${esc(t)}</span><span>${String(i+1).padStart(2,'0')}</span></p>`).join('')}<p class="t"><span>Total</span><span>${P.tools.length} tools</span></p></div>
-  <div class="tk"><div><small>Boarding pass · Current</small><b>${esc(c0.company)}</b><div class="g"><span><small>Period</small>${esc(c0.period)}</span><span><small>Team</small>Design</span><span><small>Seat</small>UI · Promo</span></div></div><div><small>Flight</small><b>KJ ${N}</b><div class="bar"></div></div></div>
-  <div class="bluep"><h3><i>More to Know</i>ABOUT ME</h3><p>${esc(P.intro)}</p><p class="sk"><b>Skills:</b> ${['Promotion & Event Page','Landing Page','UI/UX','Detail Page','SNS Contents','Motion Video'].map((s,k) => `<span style="--k:${k}">${s}</span>`).join('')}</p><svg class="seal" viewBox="0 0 100 100"><path id="sealp" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0" fill="none"/><circle cx="50" cy="50" r="47" fill="none" stroke="#1b1a18" stroke-width=".6"/><circle cx="50" cy="50" r="30" fill="none" stroke="#1b1a18" stroke-width=".6" stroke-dasharray="2 2"/><text><textPath href="#sealp">Kim Jaein · Web &amp; Promotion Designer · 2026 ·</textPath></text><text class="c" x="50" y="59">Kj</text></svg><p class="fmeta"><span>File no.<b>KJ—2026</b></span><span>On file<b>${DATA.works.length} projects</b></span><span>Since<b>2017</b></span></p></div>
+  <div class="tk"><div><small>Boarding pass · Career</small><b>${esc(c0.company)}</b><div class="g"><span><small>Period</small>${esc(c0.period)}</span><span><small>Team</small>Design</span><span><small>Seat</small>UI · Promo</span></div></div><div><small>Flight</small><b>KJ ${N}</b><div class="bar"></div></div></div>
+  <div class="bluep"><h3><i>More to Know</i>ABOUT ME</h3>${ABOUT.map(t => `<p>${esc(t)}</p>`).join('')}<p class="sk"><b>Skills:</b> ${['Promotion & Event Page','Landing Page','UI/UX','Detail Page','SNS Contents','Motion Video'].map((s,k) => `<span style="--k:${k}">${s}</span>`).join('')}</p><svg class="seal" viewBox="0 0 100 100"><path id="sealp" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0" fill="none"/><circle cx="50" cy="50" r="47" fill="none" stroke="#1b1a18" stroke-width=".6"/><circle cx="50" cy="50" r="30" fill="none" stroke="#1b1a18" stroke-width=".6" stroke-dasharray="2 2"/><text><textPath href="#sealp">Kim Jaein · Web &amp; Promotion Designer · 2026 ·</textPath></text><text class="c" x="50" y="59">Kj</text></svg><p class="fmeta"><span>File no.<b>KJ—2026</b></span><span>On file<b>${DATA.works.length} projects</b></span><span>Design since<b>2018</b></span></p></div>
   <i class="pclip"></i>
   <span class="tag">${esc(P.name)}</span>
   <div class="note"><small>Brands I've worked on</small><b>${brands.join(', ')}</b></div>`;
@@ -547,12 +626,13 @@ $('#folder').innerHTML = `
   fd.addEventListener('pointerleave', () => { fd.style.setProperty('--px', 0); fd.style.setProperty('--py', 0); }); }
 
 /* 대표작 (Mason): 세트 위 기기 목업 */
+/* 대표작 번호(01–06)는 이 배열 순서. 전체 목록 번호(01–19)와는 따로 관리 */
 const FEAT = [
-  {s:'clickn-qr-order', set:'s1', dev:'phones', photo:{img:'img/dev-qr.jpg', rects:[["12.45","30.51","21.58","58.74"],["39.16","30.51","21.58","58.61"],["65.87","30.51","21.58","58.61"]]}, imgs:['assets/img/seg/21373c6e30-2-0.jpg','assets/img/seg/b9cf2b404d-2-0.jpg','assets/img/seg/3c57e05085-2-0.jpg']},
-  {s:'esellers-pro', set:'s2', dev:'tablet', photo:{img:'img/dev-tablet.jpg', r:1.3, rects:[["20.03","34.78","59.83","51.54"]]}, img:'assets/img/full/d80ba77528.jpg', alts:['assets/img/full/d80ba77528.jpg','assets/img/full/3986c3b123.jpg','assets/img/full/58cb76fa65.jpg']},
   {s:'kicc-landing', set:'s3', dev:'laptop', photo:{img:'img/dev-kicc.jpg', r:.2, rects:[["19.50","37.18","61.00","48.60"]]}, img:'assets/img/full/544c327248.jpg'},
   {s:'clickn-spring', set:'s4', dev:'laptop', photo:{img:'img/dev-spring.jpg', r:.2, rects:[["20.35","36.65","59.19","46.60"]]}, img:'assets/img/full/17a9f3b4e0.jpg', alts:['assets/img/full/17a9f3b4e0.jpg','assets/img/full/849fe4b4e3.jpg']},
+  {s:'esellers-pro', set:'s2', dev:'tablet', photo:{img:'img/dev-tablet.jpg', r:1.3, rects:[["20.03","34.78","59.83","51.54"]]}, img:'assets/img/full/d80ba77528.jpg', alts:['assets/img/full/d80ba77528.jpg','assets/img/full/3986c3b123.jpg','assets/img/full/58cb76fa65.jpg']},
   {s:'detail-juabit', set:'s5', dev:'phones', photo:{img:'img/dev-juabit.jpg', rects:[["15.97","39.59","18.91","51.00"],["40.44","39.59","19.02","51.00"],["65.01","39.59","18.91","51.00"]]}, imgs:['assets/img/seg/2665bfb56d-2-0.jpg','assets/img/seg/06436f71d4-2-0.jpg','assets/img/seg/ab4f2fb126-2-0.jpg']},
+  {s:'clickn-qr-order', set:'s1', dev:'phones', photo:{img:'img/dev-qr.jpg', rects:[["12.45","30.51","21.58","58.74"],["39.16","30.51","21.58","58.61"],["65.87","30.51","21.58","58.61"]]}, imgs:['assets/img/seg/21373c6e30-2-0.jpg','assets/img/seg/b9cf2b404d-2-0.jpg','assets/img/seg/3c57e05085-2-0.jpg']},
   {s:'motion-video', set:'s6', dev:'video', photo:{img:'img/dev-motion.jpg', r:.2, rects:[["21.21","42.26","57.48","45.39"]]}, video:'assets/video/e29bd70cbf.mp4'}
 ];
 const SEGS = {"2665bfb56d":["2665bfb56d-s1.5-0-1844.jpg","2665bfb56d-s1.5-1844-937.jpg","2665bfb56d-s1.5-2781-2222.jpg","2665bfb56d-s1.5-5003-1614.jpg","2665bfb56d-s1.5-6617-1673.jpg","2665bfb56d-s1.5-8290-2025.jpg","2665bfb56d-s1.5-10315-1069.jpg","2665bfb56d-s1.5-11384-1797.jpg","2665bfb56d-s1.5-13181-1937.jpg","2665bfb56d-s1.5-15118-2302.jpg","2665bfb56d-s1.5-17420-1103.jpg"],"06436f71d4":["06436f71d4-s1.5-0-1258.jpg","06436f71d4-s1.5-1258-1737.jpg","06436f71d4-s1.5-2995-1937.jpg","06436f71d4-s1.5-4932-1766.jpg","06436f71d4-s1.5-6698-1849.jpg","06436f71d4-s1.5-8547-1967.jpg","06436f71d4-s1.5-10514-1536.jpg","06436f71d4-s1.5-12050-2212.jpg"],"ab4f2fb126":["ab4f2fb126-s1.5-0-2058.jpg","ab4f2fb126-s1.5-2058-1900.jpg","ab4f2fb126-s1.5-3958-1492.jpg","ab4f2fb126-s1.5-5450-1448.jpg","ab4f2fb126-s1.5-6898-1537.jpg","ab4f2fb126-s1.5-8435-1622.jpg","ab4f2fb126-s1.5-10057-1717.jpg","ab4f2fb126-s1.5-11774-1570.jpg","ab4f2fb126-s1.5-13344-2212.jpg","ab4f2fb126-s1.5-15556-1089.jpg"],"868f2d5902":["868f2d5902-s1.5-0-1421.jpg","868f2d5902-s1.5-1421-1333.jpg","868f2d5902-s1.5-2754-1235.jpg","868f2d5902-s1.5-3989-1216.jpg","868f2d5902-s1.5-5205-1597.jpg","868f2d5902-s1.5-6802-877.jpg","868f2d5902-s1.5-7679-1478.jpg","868f2d5902-s1.5-9157-1655.jpg","868f2d5902-s1.5-10812-1574.jpg","868f2d5902-s1.5-12386-2130.jpg","868f2d5902-s1.5-14516-1188.jpg"],"54fdb5ef3b":["54fdb5ef3b-s1.5-0-1306.jpg","54fdb5ef3b-s1.5-1306-2488.jpg","54fdb5ef3b-s1.5-3794-1720.jpg","54fdb5ef3b-s1.5-5514-1446.jpg","54fdb5ef3b-s1.5-6960-1410.jpg","54fdb5ef3b-s1.5-8370-1704.jpg","54fdb5ef3b-s1.5-10074-2004.jpg"],"0a23885c40":["0a23885c40-s1.5-0-2233.jpg","0a23885c40-s1.5-2233-1109.jpg","0a23885c40-s1.5-3342-1719.jpg","0a23885c40-s1.5-5061-1255.jpg","0a23885c40-s1.5-6316-1655.jpg","0a23885c40-s1.5-7971-1574.jpg","0a23885c40-s1.5-9545-1099.jpg","0a23885c40-s1.5-10644-1312.jpg","0a23885c40-s1.5-11956-1882.jpg","0a23885c40-s1.5-13838-1607.jpg","0a23885c40-s1.5-15445-1662.jpg","0a23885c40-s1.5-17107-1131.jpg","0a23885c40-s1.5-18238-1164.jpg","0a23885c40-s1.5-19402-1329.jpg","0a23885c40-s1.5-20731-1297.jpg","0a23885c40-s1.5-22028-943.jpg","0a23885c40-s1.5-22971-2094.jpg"],"bee30c5646":["bee30c5646-s1.45-0-1423.jpg","bee30c5646-s1.45-1423-948.jpg","bee30c5646-s1.45-2371-1327.jpg","bee30c5646-s1.45-3698-992.jpg","bee30c5646-s1.45-4690-2138.jpg","bee30c5646-s1.45-6828-984.jpg","bee30c5646-s1.45-7812-1150.jpg","bee30c5646-s1.45-8962-1609.jpg","bee30c5646-s1.45-10571-1538.jpg","bee30c5646-s1.45-12109-1407.jpg","bee30c5646-s1.45-13516-1610.jpg","bee30c5646-s1.45-15126-1237.jpg","bee30c5646-s1.45-16363-1663.jpg","bee30c5646-s1.45-18026-1519.jpg","bee30c5646-s1.45-19545-1163.jpg","bee30c5646-s1.45-20708-1380.jpg","bee30c5646-s1.45-22088-1038.jpg","bee30c5646-s1.45-23126-818.jpg","bee30c5646-s1.45-23944-998.jpg","bee30c5646-s1.45-24942-1222.jpg","bee30c5646-s1.45-26164-1623.jpg","bee30c5646-s1.45-27787-2106.jpg","bee30c5646-s1.45-29893-1171.jpg","bee30c5646-s1.45-31064-1244.jpg","bee30c5646-s1.45-32308-1059.jpg","bee30c5646-s1.45-33367-1158.jpg","bee30c5646-s1.45-34525-1684.jpg","bee30c5646-s1.45-36209-1751.jpg","bee30c5646-s1.45-37960-576.jpg","bee30c5646-s1.45-38536-1468.jpg","bee30c5646-s1.45-40004-1467.jpg","bee30c5646-s1.45-41471-1241.jpg","bee30c5646-s1.45-42712-831.jpg","bee30c5646-s1.45-43543-1792.jpg","bee30c5646-s1.45-45335-1951.jpg"],"29fbcc1895":["29fbcc1895-2-0.jpg","29fbcc1895-2-1.jpg","29fbcc1895-2-2.jpg"]};
@@ -564,10 +644,14 @@ const device = f => f.photo ? `<div class="pdev" style="background-image:url(${f
   : f.dev === 'tablet' ? `<div class="tablet">${scr(f.img, altOf(f))}</div>`
   : `<div class="laptop"><div class="lid">${f.dev === 'video' ? `<div class="scr"><video src="${A(f.video)}" poster="${A('assets/img/poster/e29bd70cbf-15.jpg')}" muted loop playsinline preload="none"></video></div>` : scr(f.img, altOf(f))}</div><div class="base"></div></div>`;
 $('#slotIm').innerHTML = FEAT.map(f => `<img src="${thumb(f.s)}" alt="">`).join('');
-let si = -1; const slotNext = () => { si = (si + 1) % FEAT.length; [...$('#slotIm').children].forEach((m, k) => m.classList.toggle('on', k === si));
-  $('#slotName').textContent = W[FEAT[si].s].name; $('#slotNo').textContent = '[' + String(si + 1).padStart(2, '0') + '/' + String(FEAT.length).padStart(2, '0') + ']'; };
-slotNext(); setInterval(slotNext, 1800);
-$('#fcount').textContent = '[' + String(FEAT.length).padStart(2,'0') + ' featured projects]';
+/* 가운데 미리보기: 손대기 전에는 저절로 넘어가고, 목록을 직접 넘긴 뒤에는 지금 보는 작업을 따라감 */
+const FN = FEAT.length, p2 = n => String(n).padStart(2, '0');
+let si = -1, manual = false;
+const setSlot = k => { if (k === si) return; si = k; [...$('#slotIm').children].forEach((m, j) => m.classList.toggle('on', j === si));
+  $('#slotName').textContent = W[FEAT[si].s].name; $('#slotNo').textContent = '[' + p2(si + 1) + '/' + p2(FN) + ']'; };
+setSlot(0); setInterval(() => { if (!manual) setSlot((si + 1) % FN); }, 1800);
+$('#fcount').textContent = '[' + p2(FN) + ' featured projects]';
+$('#allL').textContent = 'View all ' + N + ' projects ↗';
 $('#fstrip').innerHTML = FEAT.map(f => { const w = W[f.s]; return `<a class="fc" href="${link(f.s)}" draggable="false" data-hv data-alts="${(f.alts||[]).map(A).join('|')}"><div class="scene ${f.set}"><i class="shadow"></i>${device(f)}</div><div class="cp lab"><span>${esc(w.name)}</span><span class="dim">${esc(w.type)}</span></div></a>`; }).join('');
 
 /* 커서 C2: 색 반전 원 */
@@ -589,17 +673,27 @@ strip.addEventListener('click', e => { if (moved) e.preventDefault(); }, true);
 strip.addEventListener('wheel', e => { if (e.target.closest('.sc')) return; if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; const max = strip.scrollWidth - strip.clientWidth; const at = strip.scrollLeft;
   if ((e.deltaY > 0 && at < max - 1) || (e.deltaY < 0 && at > 0)) { e.preventDefault(); strip.scrollLeft += e.deltaY; } }, { passive: false });
 strip.addEventListener('pointerenter', () => cur.classList.add('on')); strip.addEventListener('pointerleave', () => cur.classList.remove('on'));
+/* 화살표·진행 표시·방향키 */
+{ const fmax = () => Math.max(1, strip.scrollWidth - strip.clientWidth), fidx = () => Math.round(strip.scrollLeft / fmax() * (FN - 1)); let ft = 0, anim = 0;
+  const fui = kk => { if (typeof kk !== 'number' && anim) return; const k = typeof kk === 'number' ? kk : fidx(); $('#fno').textContent = p2(k + 1) + ' / ' + p2(FN); $('#fbar').style.width = (k + 1) / FN * 100 + '%'; $('#fprev').disabled = k === 0; $('#fnext').disabled = k === FN - 1; if (manual) setSlot(k); };
+  const fgo = k => { manual = true; clearTimeout(anim); anim = setTimeout(() => { anim = 0; fui(); }, 1200); // 넘어가는 동안에는 목표 번호를 그대로 보여 줌
+    ft = Math.max(0, Math.min(FN - 1, k)); strip.scrollTo({ left: fmax() * ft / (FN - 1), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); fui(ft); };
+  strip.addEventListener('scroll', fui, { passive: true }); addEventListener('resize', fui); fui();
+  ['pointerdown', 'wheel', 'touchstart'].forEach(ev => strip.addEventListener(ev, () => { manual = true; clearTimeout(anim); anim = 0; }, { passive: true }));
+  ['pointerup', 'touchend', 'scrollend'].forEach(ev => strip.addEventListener(ev, () => { if (!anim) ft = fidx(); }, { passive: true }));
+  $('#fprev').addEventListener('click', () => fgo(ft - 1)); $('#fnext').addEventListener('click', () => fgo(ft + 1));
+  strip.addEventListener('keydown', e => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; e.preventDefault(); fgo(ft + (e.key === 'ArrowRight' ? 1 : -1)); }); }
 
 /* 숫자 */
-$('#nums').innerHTML = `<div><span class="lab gold">[${N} unique projects]</span><b data-n="${N}">0</b></div><div><span class="lab gold">[4 services]</span><b data-n="4">0</b></div>`;
-$('#sayL').innerHTML = `${N} projects created<br>over 4 services,<br><i>and counting.</i>`;
+$('#nums').innerHTML = `<div><span class="lab gold">[${N} unique projects]</span><b data-n="${N}">0</b></div><div><span class="lab gold">[4 design disciplines]</span><b data-n="4">0</b></div>`;
+$('#sayL').innerHTML = `${N} Projects.<br><i>4 Design Disciplines.</i>`;
 
 /* SERVICES (April) */
 const SV = [
-  { k:'Promotion', kind:'laptop', set:'s3', photo:'kicc-landing', t:'Promotion &<br><span>랜딩페이지</span>', types:['Promotion Page','Landing Page'], d:'이벤트의 혜택과 조건이 첫 화면에서 바로 읽히도록 구성하고, 신청까지 이어지는 흐름을 설계합니다. 시즌·제휴 프로모션을 꾸준히 맡아 왔습니다.' },
-  { k:'Product', kind:'laptop', set:'s2', photo:'esellers-pro', first:'esellers-pro', t:'UI/UX &<br><span>웹 화면 설계</span>', types:['UI/UX Design','Web UI Design','Web App'], d:'운영자와 사용자가 실제로 쓰는 서비스 화면을 설계합니다. 관리자 대시보드부터 모바일 주문 화면, 요금제 페이지까지 다뤘습니다.' },
-  { k:'Commerce', kind:'scroll', set:'s4', photo:'clickn-spring', t:'Detail Page<br><span>상세페이지</span>', types:['Detail Page'], d:'제품의 질감과 성분을 연출 컷과 인포그래픽으로 풀어, 읽는 흐름 안에서 자연스럽게 이해되도록 만듭니다.' },
-  { k:'Content creation', kind:'video', set:'s6', photo:'motion-video', t:'Social &<br><span>모션 영상</span>', types:['SNS Contents','Motion Video'], d:'캠페인을 피드 이미지, 카드뉴스, 홍보 영상으로 다시 만듭니다. 생성형 AI로 이미지·영상 소스를 만들어 활용합니다.' }
+  { k:'Promotion', kind:'laptop', set:'s3', photo:'kicc-landing', t:'Promotion &amp;<br>Landing', ko:'프로모션 · 랜딩페이지', types:['Promotion Page','Landing Page'], d:'시즌 이벤트와 제휴 프로모션의 목적에 맞춰 키 비주얼을 제작하고, 혜택과 참여 조건이 자연스럽게 신청으로 이어지도록 페이지를 구성합니다.' },
+  { k:'Product', kind:'laptop', set:'s2', photo:'esellers-pro', first:'esellers-pro', t:'UI/UX &amp;<br>Web', ko:'서비스 UI/UX · 웹 디자인', types:['UI/UX Design','Web UI Design','Web App'], d:'관리자 대시보드와 상품 등록 화면부터 모바일 주문 서비스까지, 사용자의 업무와 행동 흐름을 고려해 화면을 설계합니다.' },
+  { k:'Commerce', kind:'scroll', set:'s4', photo:'clickn-spring', t:'Product<br>Detail', ko:'제품 상세페이지', types:['Detail Page'], d:'제품별 특징과 브랜드 콘셉트를 바탕으로 연출 이미지, 핵심 성분, 사용 방법을 하나의 흐름으로 구성합니다.' },
+  { k:'Content creation', kind:'video', set:'s6', photo:'motion-video', t:'Social &amp;<br>Motion', ko:'SNS 콘텐츠 · 모션그래픽', types:['SNS Contents','Motion Video'], d:'광고 소재, 카드뉴스, 서비스 소개 영상 등 콘텐츠의 노출 환경에 맞춰 메시지와 비주얼을 재구성합니다.' }
 ];
 const longImgs = s => { const first = (W[s].imgs || []).find(i => /\/(seg|full)\//.test(i)); return pieces(first).map((i, k) => `<img src="${A(i)}" alt="${k ? '' : esc(W[s].name + ' 화면')}" loading="lazy">`).join(''); };
 const POSTER = A('assets/img/poster/e29bd70cbf-15.jpg');
@@ -618,7 +712,7 @@ $('#cards').innerHTML = SV.map((g,i) => { let ws = DATA.works.filter(w => g.type
     : ps(`<img class="sw" src="${thumb(first.slug)}" alt="${esc(first.name + ' 화면')}">`)) + '</div>' + (g.kind === 'scroll' ? '<span class="hint lab">Scroll ↕</span>' : g.kind === 'video' ? `<span class="hint lab">${HINT.sns}</span>` : '');
   return `<div class="card rv" id="svc${i+1}" data-kind="${g.kind}" style="scroll-margin-top:80px">
   <div class="hd"><span class="lab">${g.k}</span><span class="n">(0${i+1})</span></div>
-  <div><h3>${g.t}</h3><p>${g.d}</p><div class="chips">${ws.map(w => `<a href="${link(w.slug)}" data-s="${w.slug}" class="${w === first ? 'cur' : ''}">${esc(w.name)}</a>`).join('')}</div></div>
+  <div><h3>${g.t}</h3><p class="kt">${g.ko}</p><p>${g.d}</p><div class="chips">${ws.map(w => `<a href="${link(w.slug)}" data-s="${w.slug}" class="${w === first ? 'cur' : ''}">${esc(w.name)}</a>`).join('')}</div></div>
   <div class="scene ${g.set}" data-hv ${g.kind === 'video' ? 'data-mode="sns"' : ''}><i class="shadow"></i>${dev}${ws.filter(w => PH[w.slug]).map(w => { const p = PH[w.slug]; return `<div class="pdev alt${w === first ? ' on' : ''}" data-alt="${w.slug}" style="background-image:url(${p.img})">${p.rects.map((r, k) => `<div class="ps" style="--r:${p.r}cqw;left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%"><div class="scr"><img class="ph" src="${p.src[k]}" alt="${k ? '' : esc(w.name + ' 화면')}" loading="lazy"></div></div>`).join('')}</div>`; }).join('')}</div></div>`; }).join('');
 /* 작업 이름에 올리면 목업 화면이 바뀜 */
 document.querySelectorAll('.card').forEach(card => { const kind = card.dataset.kind, img = card.querySelector('img.sw'), vid = card.querySelector('video'), sc = card.querySelector('.sc'), scene = card.querySelector('.scene');
@@ -635,13 +729,29 @@ document.querySelectorAll('.sc').forEach(sc => { let hov = false; sc._pos = 0; s
 document.querySelectorAll('.fc[data-alts]').forEach(fc => { const alts = fc.dataset.alts.split('|').filter(Boolean); if (alts.length < 2) return; const sc = fc.querySelector('.sc'), im = sc.querySelector('img'); let k = 0, tm;
   const show = n => { k = n % alts.length; im.src = alts[k]; sc.scrollTop = 0; sc._pos = 0; };
   fc.addEventListener('pointerenter', () => { show(k + 1); tm = setInterval(() => show(k + 1), 1600); }); fc.addEventListener('pointerleave', () => { clearInterval(tm); show(0); }); });
-const BAND = [['kicc-landing','Promotion & Landing'],['esellers-pro','UI/UX & Web'],['detail-juabit','Detail Page'],['sns-contents','Social & Motion']];
+const BAND = [['kicc-landing','Promotion & Landing'],['esellers-pro','UI/UX & Web'],['detail-juabit','Product Detail'],['sns-contents','Social & Motion']];
 $('#band').innerHTML = BAND.map((b,k) => `<a href="#svc${k+1}"><img src="${thumb(b[0])}" alt="" loading="lazy"><div class="cp lab"><span>${b[1]}</span><span class="gold">(0${k+1})</span></div></a>`).join('');
 
 /* 전체 목록 + 따라오는 미리보기 */
 const pk = $('#peek');
-$('#icount').textContent = '[' + N + ' projects]';
-$('#rows').innerHTML = DATA.works.map((w,i) => `<a class="row" href="${link(w.slug)}" data-img="${thumb(w.slug)}"><span class="lab gold">${String(i+1).padStart(2,'0')}</span><strong>${esc(w.name)}</strong><span class="lab">${esc(w.client)}</span><span class="lab">${esc(w.type)}</span><span class="lab">${esc(w.year)}</span></a>`).join('');
+/* 분류: Services 네 갈래와 같은 기준(작업 종류). 번호는 전체 목록의 원래 번호 그대로 */
+const CATS = [['all','All',null],['promotion','Promotion',['Promotion Page','Landing Page']],['uiux','UI/UX',['UI/UX Design','Web UI Design','Web App']],['detail','Detail',['Detail Page']],['social','Social & Motion',['SNS Contents','Motion Video']]];
+const catOf = w => (CATS.find(c => c[2] && c[2].includes(w.type)) || [''])[0];
+/* 보조 라벨: 실제로 그 내용이 있는 작업만. LIVE·BEFORE & AFTER 는 작업 페이지에 실제 링크·비교 화면이 있는 것만 손으로 적음 */
+const LIVE = ['kicc-landing','ploop'], BEFAFT = ['clickn-plan'];
+const tagsOf = w => [LIVE.includes(w.slug) && 'Live ↗', (w.vids || []).length && 'Video', BEFAFT.includes(w.slug) && 'Before & After', w.client === 'Personal Project' && 'Personal'].filter(Boolean);
+$('#rows').innerHTML = DATA.works.map((w,i) => `<a class="row" href="${link(w.slug)}" data-c="${catOf(w)}" data-img="${thumb(w.slug)}"><span class="lab gold">${String(i+1).padStart(2,'0')}</span><strong>${esc(w.name)}${tagsOf(w).map(t => `<em class="tg">${t.replace('&', '&amp;')}</em>`).join('')}</strong><span class="lab">${esc(w.client)}</span><span class="lab">${esc(w.type)}</span><span class="lab">${esc(w.year)}</span></a>`).join('');
+$('#flt').innerHTML = CATS.map(([k, t]) => `<button type="button" data-c="${k}" aria-pressed="false">${t.replace('&', '&amp;')} (${k === 'all' ? N : DATA.works.filter(w => catOf(w) === k).length})</button>`).join('');
+{ const rowsEl = $('#rows');
+  const setCat = (c, anim) => { if (!CATS.some(x => x[0] === c)) c = 'all';
+    document.querySelectorAll('#flt button').forEach(b => { const on = b.dataset.c === c; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    const apply = () => { let n = 0; rowsEl.querySelectorAll('.row').forEach(r => { const show = c === 'all' || r.dataset.c === c; r.hidden = !show; if (show) n++; }); $('#icount').textContent = '[' + n + ' projects]'; };
+    try { history.replaceState({ ...(history.state || {}), cat: c }, ''); } catch (e) {} // 뒤로 가기로 돌아왔을 때 같은 분류로
+    if (!anim || matchMedia('(prefers-reduced-motion:reduce)').matches) { apply(); return; }
+    const h0 = rowsEl.offsetHeight; rowsEl.style.height = h0 + 'px'; rowsEl.classList.add('sw');
+    setTimeout(() => { apply(); rowsEl.style.height = 'auto'; const h1 = rowsEl.offsetHeight; rowsEl.style.height = h0 + 'px'; rowsEl.offsetHeight; rowsEl.style.height = h1 + 'px'; rowsEl.classList.remove('sw'); setTimeout(() => { rowsEl.style.height = ''; }, 400); }, 170); };
+  $('#flt').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.classList.contains('on')) setCat(b.dataset.c, true); });
+  setCat((history.state && history.state.cat) || 'all', false); }
 document.querySelectorAll('.row').forEach(r => { r.addEventListener('pointerenter', () => { pk.firstElementChild.src = r.dataset.img; pk.classList.add('on'); }); r.addEventListener('pointerleave', () => pk.classList.remove('on')); });
 
 document.querySelectorAll('[data-hv]').forEach(el => { const v = el.querySelector('video'); if (!v) return;
@@ -649,9 +759,18 @@ document.querySelectorAll('[data-hv]').forEach(el => { const v = el.querySelecto
 
 /* 경력·툴 */
 { const c = P.contact || {}, rows = [['Email', c.email, 's', 'mailto:' + c.email, 1], ['Phone', c.phone, '', '', 1], ['Based in', c.based, '', '', 0]].filter(r => r[1]);
-  $('#ctl').innerHTML = rows.map(([k, v, cls, href, cp]) => `<div><dt>${k}</dt><dd class="${cls}">${href ? `<a href="${esc(href)}">${esc(v)}</a>` : esc(v)}</dd>${cp ? `<button type="button" data-copy="${esc(v)}">복사</button>` : '<span></span>'}</div>`).join('') + '<div><dt>Resume</dt><dd><a href="resume.html">이력서 보기</a></dd><b>↗</b></div>';
-  $('#ctl').addEventListener('click', async e => { const b = e.target.closest('[data-copy]'); if (!b) return; try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = '복사됨'; } catch (x) { b.textContent = '실패'; } setTimeout(() => b.textContent = '복사', 1400); }); }
-$('#exp').innerHTML = P.career.map(c => `<li><b>${esc(c.company)}</b><p>${esc(c.desc)}</p><span class="lab gold">[${esc(c.period)}]</span></li>`).join('');
+  $('#ctl').innerHTML = rows.map(([k, v, cls, href, cp]) => `<div><dt>${k}</dt><dd class="${cls}">${href ? `<a href="${esc(href)}">${esc(v)}</a>` : esc(v)}</dd>${cp ? `<button type="button" data-copy="${esc(v)}">복사</button>` : '<span></span>'}</div>`).join('') + '<div><dt>Resume</dt><dd><a class="full" href="resume.html" target="_blank" rel="noopener">이력서 보기</a></dd><b>↗</b></div>';
+  const copy = async t => { try { await navigator.clipboard.writeText(t); return true; } catch (x) { const ta = document.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;opacity:0'; document.body.append(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (y) {} ta.remove(); return ok; } };
+  $('#ctl').querySelectorAll('[data-copy]').forEach(b => b.setAttribute('aria-live', 'polite'));
+  $('#ctl').addEventListener('click', async e => { const b = e.target.closest('[data-copy]'); if (!b) return; b.textContent = (await copy(b.dataset.copy)) ? '복사됨' : '실패'; setTimeout(() => b.textContent = '복사', 1400); }); }
+/* 경력: 회사·기간은 기존 데이터 그대로, 부서·업무 내용만 여기서 정리 */
+const EXP = { '(주)가비아씨엔에스': { team:'디자인팀 / Web · Promotion Designer', items:['클릭엔·이셀러스 등 SaaS 서비스 UI/UX 및 화면 설계','퍼스트몰·클릭엔·이셀러스 프로모션 및 제휴 랜딩페이지 디자인','이커머스 제품 상세페이지 및 SNS 광고 콘텐츠 제작','서비스 홍보 영상 및 모션그래픽 제작','생성형 AI를 활용한 디자인 리소스 제작 및 웹페이지 구현'] },
+  '(주)이셀러스': { team:'디자인팀', items:['가비아씨엔에스와 합병'], plain:1 },
+  '(주)엠싱크': { team:'프론트엔드팀', items:['HTML/CSS 웹 퍼블리싱','PC·모바일 반응형 UI 구현','웹 표준 및 접근성을 고려한 마크업'] },
+  '아이네임즈': { team:'', items:['홈페이지 콘텐츠 디자인 및 퍼블리싱'], plain:1 },
+  '안양문화예술재단': { team:'박물관학예부', items:['플랫폼 사업 기획 보조 및 진행'], plain:1 } };
+$('#exp').innerHTML = P.career.map(c => { const x = EXP[c.company] || { team:'', items:[c.desc], plain:1 };
+  return `<li><div><b>${esc(c.company)}</b>${x.team ? `<span class="tm">${esc(x.team)}</span>` : ''}</div><div>${x.items.map(t => `<p class="${x.plain ? '' : 'bl'}">${esc(t)}</p>`).join('')}</div><span class="lab gold">[${esc(c.period)}]</span></li>`; }).join('');
 $('#tools').innerHTML = P.tools.map(t => `<span>${esc(t)}</span>`).join('');
 
 /* 나타나기 + 숫자 세기 */
@@ -661,6 +780,17 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersectin
 document.querySelectorAll('.rv,#nums').forEach(el => io.observe(el));
 }
 </script>
-<script>{ const tp = document.querySelector('.top'), f = () => tp.classList.toggle('fill', scrollY > 24); addEventListener('scroll', f, { passive: true }); f(); } // 스크롤하면 상단바 유리 효과</script>
+<script>{ // 상단바: 스크롤하면 유리 효과, 지금 보는 영역의 메뉴 표시, 좁은 화면 메뉴
+  const tp = document.querySelector('.top'), mb = document.querySelector('#mbtn'), mn = document.querySelector('#mnav');
+  const secs = [['#hero', ''], ['#about', 'about'], ['#work', 'work'], ['#all-work', 'work'], ['#services', 'services'], ['#experience', ''], ['#contact', 'contact']].map(([s, k]) => [document.querySelector(s), k]).filter(x => x[0]);
+  const f = () => { tp.classList.toggle('fill', scrollY > 24 || !mn.hidden); let k = '';
+    for (const [el, key] of secs) if (el.getBoundingClientRect().top <= innerHeight * .45) k = key;
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) k = 'contact';
+    tp.querySelectorAll('a[data-k]').forEach(a => { const on = a.dataset.k === k; a.classList.toggle('act', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }); };
+  addEventListener('scroll', f, { passive: true }); addEventListener('resize', f); f();
+  const menu = open => { mn.hidden = !open; mb.setAttribute('aria-expanded', open); mb.textContent = open ? 'Close' : 'Menu'; f(); };
+  mb.addEventListener('click', () => menu(mn.hidden)); mn.addEventListener('click', e => { if (e.target.closest('a')) menu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !mn.hidden) { menu(false); mb.focus(); } });
+}</script>
 </body>
 </html>

@@ -48,6 +48,7 @@ a{color:inherit;text-decoration:none}
 .top a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s}
 .top a:hover::after{transform:scaleX(1)}
 .top .r{display:flex;justify-content:flex-end;gap:30px}
+.top nav a,.top .r a{padding:10px 8px;margin:-10px -8px}.top nav a::after,.top .r a::after{left:8px;right:8px;bottom:5px}.top .mo{display:none}.top a:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
 
 /* 구성은 subfolio2026 작업 페이지를 참고: 윗줄 → 제목 → 요약 | 정보 → 흐르는 띠 → 설명(왼쪽 고정) | 화면(오른쪽) → 다음 작업 3칸 */
 :root{--rule:#2f3331}
@@ -144,8 +145,8 @@ a{color:inherit;text-decoration:none}
 
 /* 커서 (v4 C2) */
 .c2{position:fixed;left:0;top:0;z-index:95;width:26px;height:26px;margin:-13px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;opacity:0;transition:width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1),margin .35s cubic-bezier(.2,.8,.2,1),opacity .3s}
-.c2.link{width:84px;height:84px;margin:-42px}
-.c2.text{width:120px;height:120px;margin:-60px}
+.c2.link{width:44px;height:44px;margin:-22px}
+.c2.text{width:64px;height:64px;margin:-32px}
 .c2.view{width:12px;height:12px;margin:-6px}
 html.cc,html.cc *{cursor:none}
 @media not ((hover:hover) and (pointer:fine)){.c2{display:none}}
@@ -257,7 +258,7 @@ html.cc,html.cc *{cursor:none}
 .lbx img{margin:0 auto;max-width:min(100%,1100px);height:auto;border-radius:6px}
 .lbx button{position:fixed;right:2.4vw;top:76px;padding:9px 14px;border:1px solid #4a504d;border-radius:99px;background:#0d0e0d;color:var(--fg)}
 @media(max-width:900px){
-  .top{display:flex;justify-content:space-between}.top nav,.top .sub,.top .clock,.top br{display:none}
+  .top{display:flex;justify-content:space-between}.top nav,.top .sub,.top .clock,.top br{display:none}.top .mo{display:inline}.top .r{gap:22px}
   .tl{padding-inline:16px;gap:12px}
   .ttl{grid-template-columns:1fr;gap:16px;padding-inline:16px}
   .fx{grid-template-columns:1fr 1fr}.fx div{padding:14px 16px 16px!important;border-bottom:1px solid var(--rule)}.fx div:nth-child(2n){border-right:0}.fx div:nth-last-child(-n+2){border-bottom:0}
@@ -278,8 +279,8 @@ html.cc,html.cc *{cursor:none}
 <div class="grain"></div>
 <header class="top lab">
   <a class="me" href="index.html"><span class="mono-g">J</span><span>Kim Jaein<br><em class="sub" style="font-style:normal">Web · Promotion Designer</em></span></a>
-  <nav><a href="index.html#about">About me</a><a href="index.html#services">Services</a><a href="index.html#work">My work</a></nav>
-  <div class="r"><span class="clock" id="clock"></span><a href="index.html#contact">Contact me</a></div>
+  <nav><a href="index.html#about">About</a><a href="index.html#work">Work</a><a href="index.html#services">Services</a><a href="resume.html" target="_blank" rel="noopener">Resume ↗</a></nav>
+  <div class="r"><span class="clock" id="clock"></span><a class="mo" href="resume.html" target="_blank" rel="noopener">Resume ↗</a><a href="index.html#contact">Contact</a></div>
 </header>
 <main id="app"></main>
 <i class="c2" id="c2"></i>
@@ -358,7 +359,7 @@ const bandHtml = (b, bi) => { const first = b.items[0] || {}, wd = WORDS[first.l
 document.title = W.name.replace(/\n/g, ' ') + ' — KIM JAEIN';
 $('#app').innerHTML = `
 <div class="wk">
-<div class="tl lab"><a class="bk" href="index.html#work">← Back</a><span>Project</span><i></i><span class="dim">${W.no} / ${W.total}</span><span class="nv">${W.prev ? `<a href="${wlink(W.prev.slug)}" title="${esc(W.prev.name)}">←</a>` : ''}${W.next ? `<a href="${wlink(W.next.slug)}" title="${esc(W.next.name)}">→</a>` : ''}</span></div>
+<div class="tl lab"><a class="bk" href="index.html#all-work">← Back</a><span>Project</span><i></i><span class="dim">${W.no} / ${W.total}</span><span class="nv">${W.prev ? `<a href="${wlink(W.prev.slug)}" title="${esc(W.prev.name)}">←</a>` : ''}${W.next ? `<a href="${wlink(W.next.slug)}" title="${esc(W.next.name)}">→</a>` : ''}</span></div>
 <header class="ttl"><div class="no">${W.no}</div><h1>${lines(W.name)}</h1><p class="ty">${esc(W.type)}</p></header>
 <dl class="fx lab" style="--fc:${W.year ? 4 : 3}">
   <div><dt>Client</dt><dd class="${isEn(W.client) ? 'en' : ''}">${esc(W.client)}</dd></div>
@@ -376,7 +377,7 @@ ${W.next ? `<a class="next" href="${wlink(W.next.slug)}">
   <span class="nb"><span><span class="nl2 lab">Next project</span><h2>${esc(W.next.name)}</h2></span><span class="go">작업 보기 <b>→</b></span></span>
   <span class="nn"><span class="lab dim">${nextNo} / ${W.total}</span><b>${nextNo}</b></span>
 </a>` : ''}
-<div class="end lab dim"><a href="index.html#work">← All work</a><a href="index.html#contact">Contact</a><span>© 2026 Kim Jaein</span></div>
+<div class="end lab dim"><a href="index.html#all-work">← All work</a><a href="index.html#contact">Contact</a><span>© 2026 Kim Jaein</span></div>
 </div>
 <div class="lbx" id="lbx"><button type="button" class="lab">Close ✕</button><img alt=""></div>`;
 // 탭

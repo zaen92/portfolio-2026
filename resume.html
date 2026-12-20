@@ -82,7 +82,7 @@ document.querySelector('#app').innerHTML = `
   ${X.photo ? `<img class="pic" src="${esc(X.photo)}" alt="${esc(P.kname)} 사진">` : ''}</header>
 <section><h2>소개</h2><div class="sum">${sents(P.intro).map(s => `<p>${esc(s)}</p>`).join('')}</div></section>
 <section><h2>경력</h2>${xp}</section>
-<section><h2>주요 작업</h2><div class="wk">${R.works.map(w => `<a href="work-${w.s}.html"><b>${esc(w.name)}</b><span>${esc(w.type)}</span></a>`).join('')}<a class="all" href="index.html#work">전체 작업 보기</a></div></section>
+<section><h2>주요 작업</h2><div class="wk">${R.works.map(w => `<a href="work-${w.s}.html"><b>${esc(w.name)}</b><span>${esc(w.type)}</span></a>`).join('')}<a class="all" href="index.html#all-work">전체 작업 보기</a></div></section>
 <section><h2>사용 도구</h2><div class="tags">${P.tools.map(t => `<span>${esc(t)}</span>`).join('')}</div></section>
 
 <section style="padding-bottom:0"><h2>자격 · 수상</h2>${list(X.certs, '자격·수상')}</section>`;
