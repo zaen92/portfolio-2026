@@ -782,7 +782,7 @@ const pk = $('#peek');
 const CATS = [['all','All',null],['promotion','Promotion',['Promotion Page','Landing Page']],['uiux','UI/UX',['UI/UX Design','Web UI Design','Web App']],['detail','Detail',['Detail Page']],['social','Social & Motion',['SNS Contents','Motion Video']]];
 const catOf = w => (CATS.find(c => c[2] && c[2].includes(w.type)) || [''])[0];
 /* 보조 라벨: 실제로 그 내용이 있는 작업만. LIVE·BEFORE & AFTER 는 작업 페이지에 실제 링크·비교 화면이 있는 것만 손으로 적음 */
-const LIVE = { 'kicc-landing': A('live/kicc/index.html'), 'ploop': 'https://zaen92.github.io/PLOOP/' }, BEFAFT = ['clickn-plan']; // LIVE: 작업 페이지의 Live 링크와 같은 주소
+const LIVE = { 'kicc-landing': 'https://www.gabiacns.com/event/kicc_easy_bak', 'ploop': 'https://zaen92.github.io/PLOOP/' }, BEFAFT = ['clickn-plan']; // LIVE: 작업 페이지의 Live 링크와 같은 주소
 const tagsOf = w => [(w.vids || []).length && 'Video', BEFAFT.includes(w.slug) && 'Before & After', w.client === 'Personal Project' && 'Personal'].filter(Boolean);
 /* 줄 전체가 작업 페이지 링크(제목 링크를 줄 크기로 늘림)이고, LIVE ↗ 만 그 위에 따로 놓인 실제 페이지 링크 */
 $('#rows').innerHTML = DATA.works.map((w,i) => `<div class="row" data-c="${catOf(w)}" data-img="${thumb(w.slug)}"><span class="lab gold">${String(i+1).padStart(2,'0')}</span><strong><a class="ra" href="${link(w.slug)}">${esc(w.name)}</a>${LIVE[w.slug] ? `<a class="tg lv" href="${LIVE[w.slug]}" target="_blank" rel="noopener" aria-label="${esc(w.name.replace(/\n/g, ' '))} 실제 페이지 새 창으로 열기">Live ↗</a>` : ''}${tagsOf(w).map(t => `<em class="tg">${t.replace('&', '&amp;')}</em>`).join('')}</strong><span class="lab">${esc(w.client)}</span><span class="lab">${esc(w.type)}</span><span class="lab">${esc(w.year)}</span></div>`).join('');
